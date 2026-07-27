@@ -140,8 +140,14 @@ export class ClientsService {
       overdueAmount: r2(instOverdue.reduce((s, i) => s + i.outstanding, 0)),
       nextDue: installments.find((i) => i.status !== "paid") ?? null,
     };
+    // تحقّق المنشأة (KYB) المرتبط — بيانات Lean المنظّمة لتُطابق صفحة الاستقبال (الملّاك/الإدارة/التوقيع/العنوان)
+    const kyb = await this.prisma.kybVerification.findFirst({
+      where: { clientId: id },
+      orderBy: { createdAt: "desc" },
+      select: { id: true, status: true, unn: true, extracted: true, reviewedAt: true },
+    });
     return {
-      client, policies, claims, requests, verifications, debitNotes: debitNotesEnriched,
+      client, kyb, policies, claims, requests, verifications, debitNotes: debitNotesEnriched,
       creditNotes: creditNotes.map((c) => ({ ...c, total: r2(num(c.netAmount) + num(c.vatAmount)) })),
       documents, activities, installments, installmentSummary,
       summary: { policies: policies.length, claims: claims.length, requests: requests.length, documents: documents.length, totalDue: r2(totalDue), collected: r2(collected), installmentsOverdue: instOverdue.length },
