@@ -6,9 +6,10 @@ import { PlatformPaymentSettingsService } from "./platform-payment-settings.serv
 import { NotificationsModule } from "../notifications/notifications.module";
 import { AuditViewModule } from "../audit/audit.module";
 import { VerificationModule } from "../verification/verification.module";
+import { KybModule } from "../kyb/kyb.module";
 
 @Module({
-  imports: [NotificationsModule, AuditViewModule, VerificationModule], // إشعارات + عرض التدقيق + سجلّ السجل التجاري (استيراد السوبر أدمن)
+  imports: [NotificationsModule, AuditViewModule, VerificationModule, KybModule], // + إعداد تكامل Lean (KYB) يديره السوبر أدمن
   controllers: [PlatformController],
   providers: [PlatformService, PlatformGuard, PlatformPaymentSettingsService],
   exports: [PlatformPaymentSettingsService], // تستخدمه فوترة الاشتراكات (billing) للمفتاح الفعّال

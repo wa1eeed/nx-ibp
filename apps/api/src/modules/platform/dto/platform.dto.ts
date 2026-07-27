@@ -51,6 +51,16 @@ export class UpdateEntitlementDto {
   @IsOptional() @IsNumber() unitFee?: number;
 }
 
+/** إعداد تكامل Lean (KYB) — يديره السوبر أدمن (مفاتيح Sandbox/Production + بيئة فعّالة). */
+export class SaveLeanSettingsDto {
+  @IsOptional() @IsIn(["sandbox", "production"]) environment?: "sandbox" | "production";
+  @IsOptional() @IsString() @MaxLength(200) sandboxClientId?: string;
+  @IsOptional() @IsString() @MaxLength(500) sandboxClientSecret?: string;
+  @IsOptional() @IsString() @MaxLength(200) productionClientId?: string;
+  @IsOptional() @IsString() @MaxLength(500) productionClientSecret?: string;
+  @IsOptional() @IsString() @MaxLength(500) webhookSecret?: string;
+}
+
 /**
  * استيراد دفعة سجلات تجارية من السوبر أدمن (upsert برقم السجل). الواجهة تُقسّم الملفّ
  * إلى دُفعات (≤ حدّ الجسم 2mb) وتُرسل كلّ دفعة على حدة. الحدّ 5000 صفّ/طلب.

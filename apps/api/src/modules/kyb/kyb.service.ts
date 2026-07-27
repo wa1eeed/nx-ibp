@@ -37,8 +37,8 @@ export class KybService {
   ) {}
 
   /** حالة تهيئة تكامل Lean (بلا كشف مفاتيح). */
-  status() {
-    return { configured: this.lean.isConfigured() };
+  async status() {
+    return { configured: await this.lean.isConfigured() };
   }
 
   /** هوية الوسيط للرابط الخارجي (White-label) — اسم + شعار + لون، بلا أي بيانات حسّاسة. */
@@ -216,7 +216,7 @@ export class KybService {
    * الأخرى دون الاعتماد على حدث منشأة. يعيد 200 دومًا (لا يكشف سبب الرفض للمُرسِل).
    */
   async handleWebhook(rawBody: string, signature: string) {
-    if (!this.lean.verifyWebhook(rawBody, signature)) {
+    if (!(await this.lean.verifyWebhook(rawBody, signature))) {
       await this.audit.log({ tenantId: "platform", userId: "lean", action: "webhook", entity: "kyb_webhook", entityId: "rejected", meta: { reason: "invalid_signature" } }).catch(() => undefined);
       return { received: false };
     }

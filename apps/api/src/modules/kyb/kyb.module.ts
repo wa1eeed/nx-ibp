@@ -3,6 +3,7 @@ import { KybController } from "./kyb.controller";
 import { KybService } from "./kyb.service";
 import { KybInviteService } from "./kyb-invite.service";
 import { LeanService } from "./lean.service";
+import { PlatformLeanSettingsService } from "./platform-lean-settings.service";
 import { ConfigModule } from "../config/config.module";
 
 /**
@@ -12,6 +13,7 @@ import { ConfigModule } from "../config/config.module";
 @Module({
   imports: [ConfigModule],
   controllers: [KybController],
-  providers: [KybService, KybInviteService, LeanService],
+  providers: [KybService, KybInviteService, LeanService, PlatformLeanSettingsService],
+  exports: [PlatformLeanSettingsService], // يديره السوبر أدمن عبر PlatformModule
 })
 export class KybModule {}

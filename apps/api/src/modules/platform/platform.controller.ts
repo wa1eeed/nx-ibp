@@ -5,7 +5,8 @@ import { PlatformPaymentSettingsService } from "./platform-payment-settings.serv
 import { AuditViewService } from "../audit/audit-view.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { UpdateNotificationDto } from "../notifications/dto/notification.dto";
-import { ChangeTenantPlanDto, ImportCrRegistryDto, LeadStatusDto, MfaCodeDto, PlatformLoginDto, SetRenewalDto, TenantStatusDto, UpdateEntitlementDto, UpdatePlanDto } from "./dto/platform.dto";
+import { ChangeTenantPlanDto, ImportCrRegistryDto, LeadStatusDto, MfaCodeDto, PlatformLoginDto, SaveLeanSettingsDto, SetRenewalDto, TenantStatusDto, UpdateEntitlementDto, UpdatePlanDto } from "./dto/platform.dto";
+import { PlatformLeanSettingsService } from "../kyb/platform-lean-settings.service";
 import { Public } from "../auth/public.decorator";
 import { CurrentUser } from "../auth/current-user.decorator";
 
@@ -20,7 +21,25 @@ export class PlatformController {
     private readonly notifications: NotificationsService,
     private readonly auditView: AuditViewService,
     private readonly platformPay: PlatformPaymentSettingsService,
+    private readonly lean: PlatformLeanSettingsService,
   ) {}
+
+  // ----- تكامل Lean (KYB): إعداد البيئة (Sandbox/Production) والمفاتيح المشفّرة -----
+  @Get("lean")
+  leanSettings() {
+    return this.lean.get();
+  }
+
+  @Put("lean")
+  saveLean(@CurrentUser("userId") adminId: string, @Body() dto: SaveLeanSettingsDto) {
+    return this.lean.save(adminId, dto);
+  }
+
+  @HttpCode(200)
+  @Post("lean/test")
+  testLean() {
+    return this.lean.test();
+  }
 
   // ----- بوّابة دفع المنصّة (Tap لاشتراكات الوسطاء) — test/live -----
   @Get("payment")

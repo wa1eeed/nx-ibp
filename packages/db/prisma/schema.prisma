@@ -619,6 +619,20 @@ model PlatformPaymentSettings {
   updatedAt              DateTime @updatedAt
 }
 
+// إعداد تكامل Lean (KYB) — يديره السوبر أدمن. مفاتيح Sandbox وProduction معًا (السرّي مشفّر at-rest)
+// و`environment` يحدّد الفعّال، فالتبديل sandbox⇄production مجرّد تغيير بلا إعادة إدخال.
+// يقرأ منه LeanService أولاً ثم يتراجع لمتغيّرات البيئة (LEAN_*).
+model PlatformLeanSettings {
+  id                        String   @id @default("singleton")
+  environment               String   @default("sandbox") // sandbox | production — البيئة الفعّالة
+  sandboxClientId           String?
+  sandboxClientSecretEnc    String? // مشفّر at-rest
+  productionClientId        String?
+  productionClientSecretEnc String? // مشفّر at-rest
+  webhookSecretEnc          String? // سرّ توقيع الويبهوك — مشفّر at-rest
+  updatedAt                 DateTime @updatedAt
+}
+
 // عملية دفع إلكتروني من بوّابة العميل مقابل إشعار مدين — تربط شحنة البوّابة بالذمّة.
 // عند نجاح الدفع يُنشأ سند قبض (RCV) تلقائيًا ويُطبَّق شلال الأقساط.
 model PortalPayment {
