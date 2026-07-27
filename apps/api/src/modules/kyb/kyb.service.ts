@@ -3,6 +3,7 @@ import { Prisma } from "@ibp/db";
 import { PrismaService } from "../../prisma/prisma.service";
 import { AuditService } from "../../common/audit/audit.service";
 import { CryptoVaultService } from "../../common/crypto/crypto-vault.service";
+import { SequenceService } from "../../common/sequence/sequence.service";
 import { ConfigService } from "../config/config.service";
 import { LeanService } from "./lean.service";
 
@@ -34,6 +35,7 @@ export class KybService {
     private readonly vault: CryptoVaultService,
     private readonly config: ConfigService,
     private readonly lean: LeanService,
+    private readonly seq: SequenceService,
   ) {}
 
   /** حالة تهيئة تكامل Lean (بلا كشف مفاتيح). */
@@ -164,38 +166,42 @@ export class KybService {
       return { status: "rejected" as const };
     }
 
-    // اعتماد ⇒ إنشاء عميل فعليّ من البيانات المستخرجة (أو ربط العميل القائم إن بدأ التحقّق من صفحته)
+    // اعتماد ⇒ إنشاء عميل فعليّ من البيانات المستخرجة (أو ربط العميل القائم/المطابق لرقم السجل لتفادي التكرار)
     const ex = (kyb.extracted ?? {}) as any;
     const company = ex.company ?? {};
     const addr = ex.address ?? null;
+    const contact = company?.contact ?? null;
+    const crNumber = company?.crNumber || kyb.unn;
     const nationalAddress = addr ? [addr.building_number, addr.street, addr.district, addr.city, addr.region_name, addr.post_code, addr.additional_number].filter(Boolean).join(" ") : null;
+    // إثراء بيانات المنشأة عند الربط (لا يمسّ جهة الاتصال المُدخَلة يدويًا للعميل القائم)
+    const enrich = {
+      crNumber,
+      city: company?.city?.ar || undefined,
+      nationalAddress: nationalAddress || undefined,
+      businessActivity: company?.activities?.[0]?.ar || undefined,
+      legalForm: this.mapLegalForm(company?.legalForm?.ar) || undefined,
+    };
+    // العميل الهدف: المربوط ⇒ أو عميل قائم بنفس رقم السجل (قيد الفرادة `[tenantId,crNumber]`) ⇒ أو أنشئ جديدًا بكود
+    let targetId = kyb.clientId ?? null;
+    if (!targetId) {
+      const existing = await this.prisma.client.findFirst({ where: { crNumber }, select: { id: true } });
+      targetId = existing?.id ?? null;
+    }
     let client: { id: string; code: string | null; name: string };
-    if (kyb.clientId) {
-      // عميل قائم (بدأ من صفحته) — يُثرى بالبيانات المتحقَّقة دون إنشاء تكرار
-      client = await this.prisma.client.update({
-        where: { id: kyb.clientId },
-        data: {
-          crNumber: company?.crNumber || kyb.unn,
-          city: company?.city?.ar || undefined,
-          nationalAddress: nationalAddress || undefined,
-          businessActivity: company?.activities?.[0]?.ar || undefined,
-          legalForm: this.mapLegalForm(company?.legalForm?.ar) || undefined,
-        },
-        select: { id: true, code: true, name: true },
-      });
+    if (targetId) {
+      client = await this.prisma.client.update({ where: { id: targetId }, data: enrich, select: { id: true, code: true, name: true } });
     } else {
+      const code = await this.seq.nextClientCode().catch(() => null);
       client = await this.prisma.client.create({
         data: {
-          tenantId,
-          type: "CORPORATE",
+          tenantId, code, type: "CORPORATE",
           name: company?.name?.ar || company?.name?.en || `منشأة ${kyb.unn}`,
-          crNumber: company?.crNumber || kyb.unn,
-          city: company?.city?.ar || null,
-          nationalAddress,
+          crNumber, city: company?.city?.ar || null, nationalAddress,
           businessActivity: company?.activities?.[0]?.ar || null,
           legalForm: this.mapLegalForm(company?.legalForm?.ar),
-          source: "direct",
-          complianceStatus: "PENDING",
+          email: contact?.email || null, // بريد المنشأة من السجل (غير مشفّر)
+          phone: contact?.mobile_number || contact?.phone_number ? this.vault.encrypt(String(contact?.mobile_number || contact?.phone_number)) : null, // PII — مشفّر at-rest
+          source: "direct", complianceStatus: "PENDING",
         },
         select: { id: true, code: true, name: true },
       });
