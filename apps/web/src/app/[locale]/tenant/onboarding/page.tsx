@@ -256,13 +256,24 @@ function DetailBody({ d, t }: { d: Detail; t: ReturnType<typeof useTranslations>
         </div>
       ) : null}
 
-      {/* العنوان الوطني */}
+      {/* العنوان الوطني (مُتحقَّق من السجلّ الرسمي) */}
       {ex.address ? (
         <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink"><MapPin size={15} className="text-primary" /> {t("onboarding.sec.address")}</h3>
-          <p className="rounded-lg border border-line bg-surface-2/30 px-3 py-2 text-[12.5px] text-ink">
-            {[ex.address.building_number, ex.address.street, ex.address.district, ex.address.city, ex.address.post_code].filter(Boolean).join(" · ")}
-          </p>
+          <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+            <MapPin size={15} className="text-primary" /> {t("onboarding.sec.address")}
+            <span className="inline-flex items-center gap-1 rounded bg-success-soft px-1.5 py-0.5 text-[10px] font-semibold text-success"><ShieldCheck size={11} /> {t("onboarding.verified")}</span>
+          </h3>
+          <div className="rounded-lg border border-line bg-surface-2/30 px-3 py-2.5 text-[12.5px] leading-6">
+            {ex.address.title ? <p className="font-medium text-ink">{ex.address.title}</p> : null}
+            <p className="text-ink">{[ex.address.building_number, ex.address.street, ex.address.district].filter(Boolean).join("، ")}</p>
+            <p className="text-muted">{[ex.address.city, ex.address.region_name, ex.address.post_code].filter(Boolean).join(" · ")}</p>
+            {(ex.address.additional_number || ex.address.unit_number) ? (
+              <p className="text-subtle">{ex.address.additional_number ? `${t("onboarding.addr.additional")} ${ex.address.additional_number}` : ""}{ex.address.additional_number && ex.address.unit_number ? " · " : ""}{ex.address.unit_number ? `${t("onboarding.addr.unit")} ${ex.address.unit_number}` : ""}</p>
+            ) : null}
+            {ex.address.latitude && ex.address.longitude ? (
+              <a href={`https://www.google.com/maps?q=${ex.address.latitude},${ex.address.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-medium text-primary hover:underline"><MapPin size={12} /> {t("onboarding.addr.map")}</a>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </div>

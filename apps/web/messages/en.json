@@ -2911,7 +2911,9 @@
       "unauthorized": "Not authorized / no match"
     },
     "sec": { "company": "Company identity", "signatory": "Signing authority", "owners": "Owners & partners", "managers": "Management & signatories", "address": "National address" },
-    "f": { "name": "Name", "cr": "CR number", "status": "Status", "form": "Legal form", "capital": "Capital", "activity": "Activity", "wayOfWork": "Management method" }
+    "f": { "name": "Name", "cr": "CR number", "status": "Status", "form": "Legal form", "capital": "Capital", "activity": "Activity", "wayOfWork": "Management method" },
+    "verified": "Verified",
+    "addr": { "additional": "Additional no.", "unit": "Unit", "map": "View on map" }
   },
   "claims": {
     "title": "Claims",

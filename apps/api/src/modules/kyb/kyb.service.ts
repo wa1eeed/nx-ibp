@@ -168,7 +168,7 @@ export class KybService {
     const ex = (kyb.extracted ?? {}) as any;
     const company = ex.company ?? {};
     const addr = ex.address ?? null;
-    const nationalAddress = addr ? [addr.building_number, addr.street, addr.district, addr.city, addr.post_code].filter(Boolean).join(" ") : null;
+    const nationalAddress = addr ? [addr.building_number, addr.street, addr.district, addr.city, addr.region_name, addr.post_code, addr.additional_number].filter(Boolean).join(" ") : null;
     let client: { id: string; code: string | null; name: string };
     if (kyb.clientId) {
       // عميل قائم (بدأ من صفحته) — يُثرى بالبيانات المتحقَّقة دون إنشاء تكرار
