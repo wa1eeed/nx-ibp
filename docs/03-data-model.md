@@ -1002,6 +1002,12 @@ erDiagram
 
 **الهجرات المقابلة:** `service_request_assignee_priority` · `zatca_addresses_buyer_vat` · `user_product_scope` · `collection_model` · `client_contact_fields` (انظر [15](./15-database-and-migrations.md)).
 
+## ي. نماذج تحقّق العميل الشركة (KYB عبر Lean) — السرد في [41](./41-kyb-lean-onboarding.md)
+
+- **`KybVerification`** — تحقّق منشأة: `tenantId`(FK) · `clientId?`(يُربط عند الاعتماد) · `unn`(الرقم الموحّد) · `authorizedPersonId?` · `source`(external_link|broker_initiated) · `status`(pending→data_retrieved→under_review→approved|rejected) · `leanResultsId?` · **`rawResponseEnc?`**(رد Lean الخام مشفّر AES-256-GCM) · **`extracted Json?`**(منظّم: company/owners[]/managers[]/address/signatory_authority) · `consentGiven`/`consentText`/`consentAt`/`consentIp`(الموافقة الصريحة) · `reviewedBy`/`reviewNote`/`reviewedAt` · `createdAt`/`updatedAt`. فهارس: `[tenantId]` · `[tenantId,status]` · `[tenantId,unn]`.
+- **`OnboardingRequest`** — طابور مراجعة الموظف: `tenantId`(FK) · `kybVerificationId`(FK فريد) · `clientName?` · `status`(under_review|approved|rejected) · `submittedAt`. فهرس `[tenantId,status]`.
+- علاقات `Tenant`: `kybVerifications`/`onboardingRequests`. الهجرة: **`kyb_verification`**.
+
 ## انظر أيضاً
 - [`docs/01-overview.md`](./01-overview.md) — الرؤية ونموذج العمل وعائلات التأمين.
 - [`docs/34-post-completion-features.md`](./34-post-completion-features.md) — السرد الحاكم لكل ما بعد الاكتمال.

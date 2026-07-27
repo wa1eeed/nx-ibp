@@ -863,3 +863,17 @@ curl -X POST http://localhost:4000/staff \
 | `GET /insurers/options` | `underwriting:read` | المؤمِّنون النشطون (`id`+`name`+`commissionRate`) لتعبئة نسبة العمولة في التسعير — متاح للاكتتاب بلا مالية |
 
 > **ملاحظة سلوكية:** `GET /requests` و`GET /policies` أصبحا **يُصفّيان حسب نطاق منتجات المستخدم** (فارغ = كل الفروع)؛ و`POST /finance/policies/:id/approve` صار **يتفرّع حسب آلية التحصيل** (تحصيل كامل/دفع مباشر) ويعيد `collectionModel`.
+
+## ملحق: تحقّق العميل الشركة (KYB عبر Lean) + إدارة شجرة الحسابات — السرد في [41](./41-kyb-lean-onboarding.md) و[20](./20-issuance-and-finance-core.md)
+
+| المسار | الصلاحية | الوظيفة |
+|---|---|---|
+| `GET /kyb/status` · `GET /kyb/onboarding[/:id]` | `clients:read` | تهيئة Lean · طابور الاستقبال · تفاصيل تحقّق (extracted) |
+| `POST /kyb/verify` · `POST /kyb/invite` | `clients:create` | بدء تحقّق (broker_initiated، موافقة صريحة) · توليد رابط دعوة خارجي (توكن JWT موقّع) |
+| `POST /kyb/onboarding/:id/review` | `clients:update` | اعتماد (ينشئ/يربط عميلًا) / رفض (بسبب) |
+| `GET /kyb/external/:token` · `POST /kyb/external/submit` | عام | هوية الوسيط (White-label) · إرسال العميل (توكن + موافقة + rate-limit/CAPTCHA) |
+| `POST /kyb/webhook` | عام | مستقبِل ويبهوك Lean موقّع (HMAC-SHA512، رأس `lean-signature`) |
+| `POST /finance/accounts` · `PUT /finance/accounts/:id` | `finance:create/update` | إضافة حساب ترحيل مخصّص (الكود يُولَّد آليًّا) · إعادة تسمية حساب غير مقفل |
+| `GET /clients/:id/overview` (مُحسَّن) | `clients:read` | يُرجع الآن `kyb` المرتبط (extracted) لعرض بطاقة التحقّق في صفحة العميل |
+
+> مفاتيح Lean **منصّية عبر البيئة** (`LEAN_CLIENT_ID/SECRET/ENV/WEBHOOK_SECRET`، انظر [14](./14-environment-variables.md)) — لا تظهر في الواجهة/السجلّات؛ الرد الخام مشفّر at-rest؛ تدقيق كل وصول.
