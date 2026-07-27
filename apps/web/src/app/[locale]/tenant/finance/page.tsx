@@ -49,6 +49,17 @@ interface CashFlowLine { code: string; name: string; amount: number }
 interface CashFlowActivity { lines: CashFlowLine[]; net: number }
 interface CashFlow { from: string | null; to: string | null; opening: number; operating: CashFlowActivity; investing: CashFlowActivity; financing: CashFlowActivity; netChange: number; closing: number; reconciles: boolean }
 
+/** عرض كود الحساب هرميًّا نظيفًا: أزواج من رقمين حتى أول زوج «00» (أصفار الحشو المحجوزة). مثال: 01010300000000000 ⇒ 01·01·03 */
+function fmtCode(code: string): string {
+  const pairs: string[] = [];
+  for (let i = 0; i + 2 <= code.length; i += 2) {
+    const p = code.slice(i, i + 2);
+    if (p === "00") break;
+    pairs.push(p);
+  }
+  return pairs.join("·") || code;
+}
+
 export default function FinancePage() {
   const t = useTranslations();
   const { can } = usePermissions();
@@ -295,7 +306,7 @@ export default function FinancePage() {
             <tbody className="divide-y divide-line">
               {coaPage.pageItems.map((a) => (
                 <tr key={a.id} className="hover:bg-surface-2/60">
-                  <td className="px-5 py-2.5 text-[12px] font-medium text-ink tnum">{a.code}</td>
+                  <td className="px-5 py-2.5 text-[12px] font-medium text-ink tnum" title={a.code}>{fmtCode(a.code)}</td>
                   <td className="px-5 py-2.5 text-[13px] text-ink">{a.name} {a.isLocked ? <span className="text-[10px] text-subtle">🔒</span> : null}</td>
                   <td className="px-5 py-2.5 text-[12px] text-muted">{a.accountType ?? "—"}</td>
                   <td className="px-5 py-2.5"><Badge tone={a.isOnBalance ? "info" : "warning"}>{a.isOnBalance ? t("finance.onBalance") : t("finance.offBalanceTag")}</Badge></td>
@@ -1000,7 +1011,7 @@ function LedgerModal({ account, onClose }: { account: { code: string; name: stri
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onMouseDown={onClose}>
       <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-card border border-line bg-card shadow-card" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-          <div><h2 className="text-[15px] font-bold text-ink">{t("finance.ledger.title")}</h2><p className="text-[12px] text-subtle">{account.name} <span className="tnum">{account.code}</span></p></div>
+          <div><h2 className="text-[15px] font-bold text-ink">{t("finance.ledger.title")}</h2><p className="text-[12px] text-subtle">{account.name} <span className="tnum" title={account.code}>{fmtCode(account.code)}</span></p></div>
           <button onClick={onClose} className="text-subtle hover:text-ink"><X size={18} /></button>
         </div>
         <div className="overflow-auto">
@@ -1112,7 +1123,7 @@ function CashFlowTab() {
         <ul className="divide-y divide-line">
           {act.lines.map((l) => (
             <li key={l.code} className="flex items-center justify-between px-4 py-2 text-[12.5px]">
-              <span className="text-ink">{l.name} <span className="text-subtle tnum">({l.code.replace(/0+$/, "") || l.code})</span></span>
+              <span className="text-ink">{l.name} <span className="text-subtle tnum" title={l.code}>({fmtCode(l.code)})</span></span>
               <span className={`tnum font-medium ${l.amount < 0 ? "text-danger" : "text-success"}`}>{signed(l.amount)}</span>
             </li>
           ))}
@@ -1235,7 +1246,7 @@ function JournalTab({ accounts, vouchers, canWrite, onPosted }: { accounts: Post
                         <option value="">{t("finance.journal.pickAccount")}</option>
                         {ACCT_GROUPS.map((g) => byType(g).length ? (
                           <optgroup key={g} label={t(`finance.acctType.${g}`)}>
-                            {byType(g).map((a) => <option key={a.code} value={a.code}>{a.code.slice(0, 4)} · {a.name}</option>)}
+                            {byType(g).map((a) => <option key={a.code} value={a.code}>{fmtCode(a.code)} · {a.name}</option>)}
                           </optgroup>
                         ) : null)}
                       </select>
