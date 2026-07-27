@@ -94,6 +94,7 @@ export default function ClientsPage() {
   const [lookupCr, setLookupCr] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupMsg, setLookupMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [kybVerificationId, setKybVerificationId] = useState<string | null>(null); // تحقّق Lean من النموذج — يُربط بالعميل عند الحفظ
 
   async function fillFromCr() {
     if (!lookupCr.trim()) return;
@@ -123,7 +124,8 @@ export default function ClientsPage() {
     if (!lookupCr.trim()) return;
     setLookupBusy(true); setLookupMsg(null);
     try {
-      const res = await api<{ found: boolean; extracted?: { company?: Record<string, { ar?: string | null; en?: string | null } | string | null | { ar: string | null }[]>; address?: Record<string, string> | null } }>("/kyb/lookup", { method: "POST", body: JSON.stringify({ unn: lookupCr.trim() }) });
+      const res = await api<{ found: boolean; verificationId?: string | null; extracted?: { company?: Record<string, { ar?: string | null; en?: string | null } | string | null | { ar: string | null }[]>; address?: Record<string, string> | null } }>("/kyb/lookup", { method: "POST", body: JSON.stringify({ unn: lookupCr.trim() }) });
+      setKybVerificationId(res.verificationId ?? null);
       const ex = res.extracted as { company?: Record<string, unknown>; address?: Record<string, string> | null } | undefined;
       const c = ex?.company as { name?: { ar?: string; en?: string }; crNumber?: string; city?: { ar?: string }; activities?: { ar?: string }[]; legalForm?: { ar?: string } } | undefined;
       if (res.found && c) {
@@ -182,13 +184,14 @@ export default function ClientsPage() {
           contactName: contactName || undefined,
           phone: phone || undefined,
           landline: landline || undefined,
+          kybVerificationId: kybVerificationId || undefined, // ربط تحقّق وزارة التجارة (Lean) إن أُجري
         }),
       });
       setShowForm(false);
       setName(""); setCrNumber(""); setNationalId(""); setEmail(""); setCity("");
       setNationalAddress(""); setVatNumber(""); setRelationStatus(""); setLegalForm(""); setSource(""); setProducerName(""); setBusinessActivity(""); setCollectionModel("collect_full");
       setContactName(""); setPhone(""); setLandline("");
-      setLookupCr(""); setLookupMsg(null);
+      setLookupCr(""); setLookupMsg(null); setKybVerificationId(null);
       await load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "خطأ");

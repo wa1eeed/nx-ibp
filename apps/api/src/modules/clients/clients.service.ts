@@ -187,6 +187,10 @@ export class ClientsService {
         select: CLIENT_FIELDS,
       });
       await this.audit.log({ tenantId, userId, action: "create", entity: "client", entityId: client.id, meta: { code } });
+      // ربط تحقّق KYB (وزارة التجارة عبر Lean) المُجرى في النموذج بالعميل ⇒ تظهر أقسامه في تفاصيل العميل
+      if (dto.kybVerificationId) {
+        await this.prisma.kybVerification.updateMany({ where: { id: dto.kybVerificationId, clientId: null }, data: { clientId: client.id, status: "approved", reviewedBy: userId, reviewedAt: new Date() } }).catch(() => undefined);
+      }
       return this.decryptPii(client); // يُعيد الآيبان مفكوكًا للمُنشئ (المخزَّن مشفّر)
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {

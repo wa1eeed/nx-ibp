@@ -78,8 +78,23 @@ export class KybService {
     ]);
     const found = g(full, "status") === "OK";
     const extracted = this.extract(full, contract, address, null, null);
+    // خزّن تحقّقًا (بلا طابور، بلا عميل بعد) ليُربط عند إنشاء العميل من النموذج ⇒ تظهر أقسام KYB في تفاصيله
+    let verificationId: string | null = null;
+    if (found) {
+      const kyb = await this.prisma.kybVerification.create({
+        data: {
+          tenantId, unn, source: "broker_initiated", status: "data_retrieved",
+          leanResultsId: (g(full, "results_id") as string) ?? null,
+          rawResponseEnc: this.vault.encrypt(JSON.stringify({ full, contract, address })),
+          extracted: asJson(extracted),
+          consentGiven: true, consentText: "تحقّق من نموذج «عميل جديد» (مبادرة الوسيط)", consentAt: new Date(),
+        },
+        select: { id: true },
+      });
+      verificationId = kyb.id;
+    }
     await this.audit.log({ tenantId, userId, action: "verify", entity: "kyb_lookup", entityId: unn, meta: { found } }).catch(() => undefined);
-    return { found, extracted };
+    return { found, extracted, verificationId };
   }
 
   async runKyb(tenantId: string, userId: string | null, input: RunKybInput) {

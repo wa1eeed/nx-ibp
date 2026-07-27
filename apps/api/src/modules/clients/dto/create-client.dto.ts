@@ -38,4 +38,7 @@ export class CreateClientDto {
 
   @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => ClientContactDto)
   contacts?: ClientContactDto[];
+
+  // تحقّق KYB (وزارة التجارة عبر Lean) أُجري في النموذج — يُربط بالعميل ليظهر في تفاصيله بالكامل
+  @IsOptional() @IsString() kybVerificationId?: string;
 }
