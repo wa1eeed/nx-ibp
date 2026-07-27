@@ -2905,6 +2905,8 @@
   "onboarding": {
     "title": "Client onboarding (KYB)",
     "subtitle": "Verify the corporate client against official records, then approve and create it in the platform",
+    "tabKyb": "Companies (KYB)",
+    "tabGov": "Government verification",
     "locked": "Clients module is not enabled in your plan",
     "empty": "No incoming verification requests yet",
     "unnamed": "Unnamed entity",

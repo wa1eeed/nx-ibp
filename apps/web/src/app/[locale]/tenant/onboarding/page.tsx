@@ -8,6 +8,7 @@ import { api, getToken, ApiError } from "@/lib/api";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { usePermissions } from "@/hooks/usePermissions";
+import { GovVerificationPanel } from "@/components/verification/GovVerificationPanel";
 
 type ML = { ar: string | null; en: string | null };
 interface QueueItem { id: string; clientName: string | null; status: string; submittedAt: string; kyb: { id: string; unn: string; source: string; status: string; createdAt: string } }
@@ -40,6 +41,7 @@ export default function OnboardingPage() {
   const [error, setError] = useState("");
   const [v, setV] = useState<{ unn: string; person: string; consent: boolean }>({ unn: "", person: "", consent: false });
   const [linkClientId, setLinkClientId] = useState<string | null>(null);
+  const [view, setView] = useState<"kyb" | "gov">("kyb");
   const consentText = t("onboarding.consentText");
 
   const load = useCallback(async () => {
@@ -113,13 +115,20 @@ export default function OnboardingPage() {
   return (
     <div>
       <PageHeader title={t("onboarding.title")} subtitle={t("onboarding.subtitle")}
-        actions={canCreate ? (
+        actions={view === "kyb" && canCreate ? (
           <div className="flex items-center gap-2">
             <button onClick={genInvite} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-[13px] font-medium text-muted hover:bg-surface-2"><Link2 size={16} /> {t("onboarding.inviteLink")}</button>
             <button onClick={() => setShowForm((x) => !x)} className="inline-flex items-center gap-1.5 rounded-lg bg-primary-strong px-3.5 py-2 text-[13px] font-semibold text-primary-fg hover:bg-primary">{showForm ? <X size={16} /> : <Plus size={16} />}{showForm ? t("onboarding.cancel") : t("onboarding.start")}</button>
           </div>
         ) : null} />
 
+      {/* تبويبان: استقبال الشركات (KYB) · أدوات التحقّق الحكومي (مدمجة من صفحة التحقّق) */}
+      <div className="mb-4 flex flex-wrap gap-1.5 border-b border-line">
+        <button onClick={() => setView("kyb")} className={["rounded-t-lg px-3 py-2 text-[12.5px] font-medium transition-colors", view === "kyb" ? "border-b-2 border-primary text-primary" : "text-muted hover:text-ink"].join(" ")}>{t("onboarding.tabKyb")}</button>
+        <button onClick={() => setView("gov")} className={["rounded-t-lg px-3 py-2 text-[12.5px] font-medium transition-colors", view === "gov" ? "border-b-2 border-primary text-primary" : "text-muted hover:text-ink"].join(" ")}>{t("onboarding.tabGov")}</button>
+      </div>
+
+      {view === "gov" ? <GovVerificationPanel /> : (<>
       {error ? <p className="mb-3 rounded-lg bg-danger-soft px-3 py-2 text-[12.5px] font-medium text-danger">{error}</p> : null}
       {invite ? (
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-info-soft/50 px-3 py-2 text-[12.5px] text-ink">
@@ -191,6 +200,7 @@ export default function OnboardingPage() {
           </section>
         ) : null}
       </div>
+      </>)}
     </div>
   );
 }

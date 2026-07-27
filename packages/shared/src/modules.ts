@@ -80,7 +80,6 @@ export const TENANT_NAV: NavGroup[] = [
     items: [
       { key: "crm", href: "/tenant/crm", icon: "KanbanSquare", entitlement: "feature.crm", module: "sales" },
       { key: "clients", href: "/tenant/clients", icon: "Users", entitlement: "module.clients" },
-      { key: "verification", href: "/tenant/verification", icon: "BadgeCheck" },
       { key: "onboarding", href: "/tenant/onboarding", icon: "UserCheck", entitlement: "module.clients" },
       { key: "compliance", href: "/tenant/compliance", icon: "ShieldCheck", entitlement: "module.compliance" },
     ],
