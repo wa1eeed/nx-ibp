@@ -3964,7 +3964,10 @@
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
       "dpa": "Data Processing Agreement",
-      "sla": "Service Level & Support"
+      "sla": "Service Level & Support",
+      "cookies": "Cookie Policy",
+      "aup": "Acceptable Use",
+      "refund": "Refunds & Cancellation"
     },
     "terms": {
       "title": "Terms of Service",
@@ -4124,6 +4127,44 @@
           "h": "Reporting incidents",
           "b": "Incidents are reported via the published support channels and classified by severity to prioritize handling and response."
         }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "intro": "This policy explains how the IBP platform uses cookies and similar technologies when you use the platform.",
+      "sections": [
+        { "h": "What cookies are", "b": "Small text files stored in your browser to enable essential functions, remember your preferences, and improve your experience." },
+        { "h": "Essential cookies", "b": "We use essential cookies to run the platform: keeping your session secure after login (auth token), protecting forms, and remembering your language and theme. These cannot be disabled as the platform will not work without them." },
+        { "h": "Functional & analytics cookies", "b": "We may use cookies to remember your settings and measure performance to improve the service in aggregate, without identifying you personally. We do not use tracking ads and do not sell your data." },
+        { "h": "Third-party cookies", "b": "Some integrations (such as payment gateways or government-verification providers) may set their own cookies when you use their services, subject to those parties' policies." },
+        { "h": "Managing your preferences", "b": "You can control cookies from your browser settings; however, disabling essential cookies may prevent you from logging in or using the platform." },
+        { "h": "Updates", "b": "We may update this policy from time to time; the last-updated date is shown at the top of the page." }
+      ]
+    },
+    "aup": {
+      "title": "Acceptable Use Policy",
+      "intro": "This policy defines the permitted and prohibited uses of the IBP platform, and forms an integral part of the Terms of Service.",
+      "sections": [
+        { "h": "Purpose", "b": "To ensure safe, lawful, and fair use of the platform that protects all customers and their data and preserves service quality." },
+        { "h": "Prohibited uses", "b": "It is prohibited to: attempt unauthorized access or penetration testing without written permission, disrupt the service, reverse-engineer, resell or sublease, or upload unlawful, harmful, or infringing content." },
+        { "h": "Account security", "b": "The Customer is responsible for the confidentiality of login credentials and all activity on its accounts, and must enable available security controls (such as two-factor authentication) and promptly report any suspected breach." },
+        { "h": "Data integrity & lawfulness", "b": "Entering misleading data or impersonating others is prohibited. The Customer is responsible for the lawfulness of collecting and processing its clients' data and obtaining the necessary consents before entry." },
+        { "h": "Resource integrity", "b": "Excessive automated use or anything that drains platform resources in a way that harms service quality for other customers is prohibited." },
+        { "h": "Regulatory compliance", "b": "The Customer must comply with applicable regulations in the Kingdom — including the insurance regulator's requirements and the Personal Data Protection Law — when using the platform." },
+        { "h": "Enforcement", "b": "We may suspend or terminate access upon violation of this policy, with notice where possible, to protect the integrity of the platform and other customers." }
+      ]
+    },
+    "refund": {
+      "title": "Refunds & Cancellation Policy",
+      "intro": "This policy explains the subscription, renewal, cancellation, and refund rules for the IBP platform.",
+      "sections": [
+        { "h": "Trial period", "b": "A published trial period is available for standard plans to evaluate the platform before paying; no fees are charged during it." },
+        { "h": "Billing cycle & renewal", "b": "Subscriptions are paid in advance per cycle (monthly or annual) and renew automatically unless cancelled before the renewal date. VAT is added per applicable regulations." },
+        { "h": "Cancellation", "b": "You may cancel auto-renewal at any time from subscription settings; access remains available until the end of the current paid cycle." },
+        { "h": "Refunds", "b": "Fees paid for a current cycle are generally non-refundable. Adding users mid-cycle is prorated for the remaining period only." },
+        { "h": "Seat changes", "b": "Reducing the number of users takes effect from the next cycle without a refund for the remainder of the current cycle, unless otherwise stated in a signed agreement." },
+        { "h": "Exceptional cases", "b": "We may grant a refund or credit in cases of material service disruption attributable to us, at our reasonable discretion and per the agreed service level." },
+        { "h": "Contact", "b": "For any billing or refund request, contact the Sky Solutions team via the contact form on the homepage." }
       ]
     }
   },

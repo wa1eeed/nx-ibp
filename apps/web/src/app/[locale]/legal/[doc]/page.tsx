@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import { useParams, notFound } from "next/navigation";
-import { ArrowLeft, FileText, ShieldCheck, Database, Gauge, Building2, Headset } from "lucide-react";
+import { ArrowLeft, FileText, ShieldCheck, Database, Gauge, Building2, Headset, Cookie, Gavel, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { ContactSalesModal } from "@/components/landing/ContactSalesModal";
 
-const DOCS = ["terms", "privacy", "dpa", "sla"] as const;
+const DOCS = ["terms", "privacy", "dpa", "sla", "cookies", "aup", "refund"] as const;
 type Doc = (typeof DOCS)[number];
-const ICONS: Record<Doc, typeof FileText> = { terms: FileText, privacy: ShieldCheck, dpa: Database, sla: Gauge };
+const ICONS: Record<Doc, typeof FileText> = { terms: FileText, privacy: ShieldCheck, dpa: Database, sla: Gauge, cookies: Cookie, aup: Gavel, refund: RotateCcw };
 
 /** المستندات القانونية العامة (شروط الخدمة/الخصوصية/معالجة البيانات/مستوى الخدمة) — مسار ديناميكي مدفوع بالترجمة. */
 export default function LegalPage() {
