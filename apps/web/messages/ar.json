@@ -2885,6 +2885,21 @@
       "notFound": "الطلب غير موجود"
     }
   },
+  "kybView": {
+    "verified": "مُتحقَّق",
+    "map": "عرض على الخريطة",
+    "yes": "نعم",
+    "no": "لا",
+    "sec": { "company": "هوية الشركة", "contact": "بيانات التواصل", "owners": "الملّاك والشركاء", "managers": "الإدارة والمفوّضون", "governance": "الحوكمة", "address": "العنوان الوطني" },
+    "sig": { "none": "لم تُدخل هوية المفوّض", "individual": "مخوّل منفرداً", "joint": "يتطلب توقيعاً مشتركاً", "unauthorized": "غير مخوّل / لم تتم المطابقة" },
+    "st": { "pending": "قيد الجلب", "data_retrieved": "وصلت البيانات", "under_review": "قيد المراجعة", "approved": "معتمد", "rejected": "مرفوض" },
+    "f": {
+      "name": "الاسم", "cr": "رقم السجل", "unn": "الرقم الموحّد", "status": "الحالة", "entityType": "نوع الكيان", "form": "الشكل القانوني",
+      "capital": "رأس المال", "city": "المدينة", "issueDate": "تاريخ الإصدار", "liquidation": "تحت التصفية", "ecommerce": "تجارة إلكترونية", "activity": "النشاط",
+      "mobile": "الجوال", "phone": "الهاتف", "email": "البريد", "website": "الموقع", "nationality": "الجنسية", "licensed": "مرخّص",
+      "structure": "هيكل الإدارة", "wayOfWork": "أسلوب الإدارة", "license": "جهة الترخيص", "contractDate": "تاريخ العقد", "additional": "الرقم الإضافي", "unit": "وحدة"
+    }
+  },
   "kybLanding": {
     "subtitle": "التحقّق من بيانات المنشأة",
     "trustEncrypted": "بيانات مشفّرة",

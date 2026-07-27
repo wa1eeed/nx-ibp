@@ -2885,6 +2885,21 @@
       "notFound": "Request not found"
     }
   },
+  "kybView": {
+    "verified": "Verified",
+    "map": "View on map",
+    "yes": "Yes",
+    "no": "No",
+    "sec": { "company": "Company identity", "contact": "Contact info", "owners": "Owners & partners", "managers": "Management & signatories", "governance": "Governance", "address": "National address" },
+    "sig": { "none": "No authorized person provided", "individual": "Authorized to sign alone", "joint": "Requires joint signature", "unauthorized": "Not authorized / no match" },
+    "st": { "pending": "Fetching", "data_retrieved": "Data retrieved", "under_review": "Under review", "approved": "Approved", "rejected": "Rejected" },
+    "f": {
+      "name": "Name", "cr": "CR number", "unn": "Unified number", "status": "Status", "entityType": "Entity type", "form": "Legal form",
+      "capital": "Capital", "city": "City", "issueDate": "Issue date", "liquidation": "In liquidation", "ecommerce": "E-commerce", "activity": "Activity",
+      "mobile": "Mobile", "phone": "Phone", "email": "Email", "website": "Website", "nationality": "Nationality", "licensed": "Licensed",
+      "structure": "Management structure", "wayOfWork": "Management method", "license": "Licensing authority", "contractDate": "Contract date", "additional": "Additional no.", "unit": "Unit"
+    }
+  },
   "kybLanding": {
     "subtitle": "Business verification",
     "trustEncrypted": "Encrypted",

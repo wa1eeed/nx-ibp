@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { usePermissions } from "@/hooks/usePermissions";
 import { GovVerificationPanel } from "@/components/verification/GovVerificationPanel";
+import { KybExtractedView } from "@/components/kyb/KybExtractedView";
 
 type ML = { ar: string | null; en: string | null };
 interface QueueItem { id: string; clientName: string | null; status: string; submittedAt: string; kyb: { id: string; unn: string; source: string; status: string; createdAt: string } }
@@ -213,88 +214,10 @@ function SignatoryBadge({ s, t }: { s: Signatory; t: ReturnType<typeof useTransl
 }
 
 function DetailBody({ d, t }: { d: Detail; t: ReturnType<typeof useTranslations> }) {
-  const ex = d.extracted;
-  const ar = (m?: ML | null) => m?.ar ?? m?.en ?? "—";
-  if (!ex) return <p className="px-5 py-8 text-center text-[13px] text-subtle">{d.reviewNote ?? t("onboarding.noData")}</p>;
-  const c = ex.company;
-  const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
-    <div className="flex justify-between gap-3 py-1.5 text-[12.5px]"><dt className="text-muted">{label}</dt><dd className="text-end font-medium text-ink">{value}</dd></div>
-  );
+  if (!d.extracted) return <p className="px-5 py-8 text-center text-[13px] text-subtle">{d.reviewNote ?? t("onboarding.noData")}</p>;
   return (
-    <div className="max-h-[62vh] space-y-5 overflow-y-auto px-5 py-4">
-      {/* هوية الشركة */}
-      <div>
-        <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink"><Building2 size={15} className="text-primary" /> {t("onboarding.sec.company")}</h3>
-        <dl className="rounded-lg border border-line bg-surface-2/30 px-3 py-2">
-          <Row label={t("onboarding.f.name")} value={ar(c.name)} />
-          <Row label={t("onboarding.f.cr")} value={<span dir="ltr">{c.crNumber ?? c.unn ?? "—"}</span>} />
-          <Row label={t("onboarding.f.status")} value={<Badge tone={c.status?.ar?.includes("موقوف") || c.status?.ar?.includes("معلق") ? "warning" : c.inLiquidation ? "danger" : "success"}>{c.status?.ar ?? c.status?.en ?? "—"}</Badge>} />
-          <Row label={t("onboarding.f.form")} value={ar(c.legalForm)} />
-          <Row label={t("onboarding.f.capital")} value={c.capital != null ? `${Number(c.capital).toLocaleString("en-US")} ${ar(c.currency)}` : "—"} />
-          <Row label={t("onboarding.f.activity")} value={c.activities?.[0] ? ar(c.activities[0]) : "—"} />
-        </dl>
-      </div>
-
-      {/* سلطة التوقيع */}
-      <div>
-        <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink"><ShieldCheck size={15} className="text-primary" /> {t("onboarding.sec.signatory")}</h3>
-        <div className="flex items-center justify-between rounded-lg border border-line bg-surface-2/30 px-3 py-2.5">
-          <span className="text-[12.5px] text-muted">{t("onboarding.sig.label")}</span>
-          <SignatoryBadge s={ex.signatory_authority} t={t} />
-        </div>
-      </div>
-
-      {/* الملّاك */}
-      {ex.owners?.length ? (
-        <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink"><Users size={15} className="text-primary" /> {t("onboarding.sec.owners")}</h3>
-          <ul className="divide-y divide-line rounded-lg border border-line">
-            {ex.owners.map((o, i) => (
-              <li key={i} className="flex items-center justify-between gap-2 px-3 py-2 text-[12.5px]">
-                <span className="font-medium text-ink">{ar(o.name)}</span>
-                <span className="text-subtle">{ar(o.type)}{o.identity?.id ? <span dir="ltr"> · {o.identity.id}</span> : null}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {/* الإدارة */}
-      {ex.managers?.length ? (
-        <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink"><Briefcase size={15} className="text-primary" /> {t("onboarding.sec.managers")}</h3>
-          <ul className="divide-y divide-line rounded-lg border border-line">
-            {ex.managers.map((m, i) => (
-              <li key={i} className="flex items-center justify-between gap-2 px-3 py-2 text-[12.5px]">
-                <span className="font-medium text-ink">{ar(m.name)}</span>
-                <span className="text-subtle">{m.positions?.map((p) => ar(p)).join("، ")}</span>
-              </li>
-            ))}
-          </ul>
-          {ex.governance?.wayOfWork?.ar ? <p className="mt-1.5 text-[11.5px] text-subtle">{t("onboarding.f.wayOfWork")}: {ar(ex.governance.wayOfWork)}</p> : null}
-        </div>
-      ) : null}
-
-      {/* العنوان الوطني (مُتحقَّق من السجلّ الرسمي) */}
-      {ex.address ? (
-        <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
-            <MapPin size={15} className="text-primary" /> {t("onboarding.sec.address")}
-            <span className="inline-flex items-center gap-1 rounded bg-success-soft px-1.5 py-0.5 text-[10px] font-semibold text-success"><ShieldCheck size={11} /> {t("onboarding.verified")}</span>
-          </h3>
-          <div className="rounded-lg border border-line bg-surface-2/30 px-3 py-2.5 text-[12.5px] leading-6">
-            {ex.address.title ? <p className="font-medium text-ink">{ex.address.title}</p> : null}
-            <p className="text-ink">{[ex.address.building_number, ex.address.street, ex.address.district].filter(Boolean).join("، ")}</p>
-            <p className="text-muted">{[ex.address.city, ex.address.region_name, ex.address.post_code].filter(Boolean).join(" · ")}</p>
-            {(ex.address.additional_number || ex.address.unit_number) ? (
-              <p className="text-subtle">{ex.address.additional_number ? `${t("onboarding.addr.additional")} ${ex.address.additional_number}` : ""}{ex.address.additional_number && ex.address.unit_number ? " · " : ""}{ex.address.unit_number ? `${t("onboarding.addr.unit")} ${ex.address.unit_number}` : ""}</p>
-            ) : null}
-            {ex.address.latitude && ex.address.longitude ? (
-              <a href={`https://www.google.com/maps?q=${ex.address.latitude},${ex.address.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-medium text-primary hover:underline"><MapPin size={12} /> {t("onboarding.addr.map")}</a>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
+    <div className="max-h-[62vh] overflow-y-auto px-5 py-4">
+      <KybExtractedView extracted={d.extracted} unn={d.unn} />
     </div>
   );
 }

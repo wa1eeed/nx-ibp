@@ -9,18 +9,10 @@ import { api, ApiError, getToken } from "@/lib/api";
 import { Badge } from "@/components/ui/Badge";
 import { LifecycleTimeline } from "@/components/LifecycleTimeline";
 import { useConfirm } from "@/components/ui/ConfirmProvider";
+import { KybExtractedView, type KybExtracted } from "@/components/kyb/KybExtractedView";
 
 // طور كل نوع في الخطّ الزمني للعميل (يقابل ألوان LifecycleTimeline)
 const TL_PHASE: Record<string, string> = { policy: "issuance", claim: "service", request: "request", verify: "crm", note: "crm", call: "crm", email: "crm", meeting: "crm", stage_change: "crm" };
-
-type ML = { ar: string | null; en: string | null };
-interface KybExtracted {
-  company?: { capital?: number | null; currency?: ML; status?: { ar: string | null; en: string | null } | null; legalForm?: ML; activities?: { ar: string | null; en: string | null }[] };
-  owners?: { name: ML; type: ML; identity?: { id: string | null } }[];
-  managers?: { name: ML; positions?: ML[] }[];
-  address?: Record<string, string> | null;
-  signatory_authority?: { provided: boolean; matched: boolean; method: string | null };
-}
 
 interface Overview {
   client: { id: string; name: string; type: string; code: string | null; crNumber: string | null; nationalId: string | null; email: string | null; phone: string | null; landline: string | null; contactName: string | null; city: string | null; nationalAddress: string | null; vatNumber: string | null; legalForm: string | null; relationStatus: string | null; iban: string | null; producerName: string | null; businessActivity: string | null; complianceStatus: string | null; status: string | null; erasedAt: string | null };
@@ -182,55 +174,12 @@ export default function ClientDetailPage() {
                 </ul>
               )}
             </div>
-            {ov.kyb?.extracted ? (() => {
-              const k = ov.kyb!.extracted!;
-              const co = k.company ?? {};
-              const a = k.address;
-              const sig = k.signatory_authority;
-              const arv = (m?: ML) => m?.ar ?? m?.en ?? "—";
-              return (
-                <div className="rounded-card border border-line bg-card p-4 sm:col-span-2">
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <ShieldCheck size={16} className="text-primary" />
-                    <h3 className="text-[13px] font-bold text-ink">{t("kyb.title")}</h3>
-                    <Badge tone={ov.kyb!.status === "approved" ? "success" : "info"}>{t(`kyb.st.${ov.kyb!.status}`)}</Badge>
-                    <span className="text-[11px] text-subtle tnum" dir="ltr">{ov.kyb!.unn}</span>
-                    <span className="ms-auto">
-                      {!sig || !sig.provided ? <Badge tone="neutral">{t("kyb.sig.none")}</Badge>
-                        : sig.matched && sig.method === "individual" ? <span className="inline-flex items-center gap-1 rounded bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success"><ShieldCheck size={12} /> {t("kyb.sig.individual")}</span>
-                        : sig.matched && sig.method === "joint" ? <span className="inline-flex items-center gap-1 rounded bg-warning-soft px-2 py-0.5 text-[11px] font-semibold text-warning"><AlertTriangle size={12} /> {t("kyb.sig.joint")}</span>
-                        : <span className="inline-flex items-center gap-1 rounded bg-danger-soft px-2 py-0.5 text-[11px] font-semibold text-danger"><ShieldX size={12} /> {t("kyb.sig.unauthorized")}</span>}
-                    </span>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <dl className="space-y-1.5 text-[12.5px]">
-                      <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 text-subtle"><Scale size={13} className="text-muted" /> {t("legalForm")}</dt><dd className="font-medium text-ink">{arv(co.legalForm)}</dd></div>
-                      <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 text-subtle"><Landmark size={13} className="text-muted" /> {t("kyb.capital")}</dt><dd className="font-medium text-ink tnum">{co.capital != null ? `${Number(co.capital).toLocaleString("en-US")} ${arv(co.currency)}` : "—"}</dd></div>
-                      <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 text-subtle"><ShieldCheck size={13} className="text-muted" /> {t("status")}</dt><dd className="font-medium text-ink">{co.status?.ar ?? co.status?.en ?? "—"}</dd></div>
-                      <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 text-subtle"><Briefcase size={13} className="text-muted" /> {t("activity")}</dt><dd className="font-medium text-ink">{co.activities?.[0]?.ar ?? "—"}</dd></div>
-                    </dl>
-                    {a ? (
-                      <div>
-                        <div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-ink"><MapPin size={13} className="text-primary" /> {t("nationalAddress")} <span className="rounded bg-success-soft px-1.5 py-0.5 text-[10px] font-semibold text-success">{t("kyb.verified")}</span></div>
-                        <p className="text-[12px] text-ink">{[a.building_number, a.street, a.district].filter(Boolean).join("، ")}</p>
-                        <p className="text-[12px] text-muted">{[a.city, a.region_name, a.post_code].filter(Boolean).join(" · ")}</p>
-                        {a.latitude && a.longitude ? <a href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"><MapPin size={11} /> {t("kyb.map")}</a> : null}
-                      </div>
-                    ) : null}
-                  </div>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {k.owners?.length ? (
-                      <div><div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-ink"><Users size={13} className="text-primary" /> {t("kyb.owners")}</div>
-                        <ul className="space-y-1 text-[12px]">{k.owners.slice(0, 6).map((o, i) => <li key={i} className="flex justify-between gap-2"><span className="text-ink">{arv(o.name)}</span><span className="text-subtle">{arv(o.type)}</span></li>)}</ul></div>
-                    ) : null}
-                    {k.managers?.length ? (
-                      <div><div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-ink"><Briefcase size={13} className="text-primary" /> {t("kyb.managers")}</div>
-                        <ul className="space-y-1 text-[12px]">{k.managers.slice(0, 6).map((m, i) => <li key={i} className="flex justify-between gap-2"><span className="text-ink">{arv(m.name)}</span><span className="text-subtle">{m.positions?.map((p) => arv(p)).join("، ")}</span></li>)}</ul></div>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })() : null}
+            {ov.kyb?.extracted ? (
+              <div className="rounded-card border border-line bg-card p-4 sm:col-span-2">
+                <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-ink"><ShieldCheck size={16} className="text-primary" /> {t("kyb.title")}</h3>
+                <KybExtractedView extracted={ov.kyb.extracted} unn={ov.kyb.unn} verificationStatus={ov.kyb.status} />
+              </div>
+            ) : null}
           </div>
         ) : null}
 
