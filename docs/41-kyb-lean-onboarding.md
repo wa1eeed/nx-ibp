@@ -49,7 +49,7 @@ external_link / broker_initiated → pending → (Lean) data_retrieved
 ## 4. نقاط الدخول الثلاث
 
 1. **رابط خارجي لكل وسيط** ([`/kyb/[token]`](../apps/web/src/app/[locale]/kyb/[token]/page.tsx)): توكن JWT موقّع منتهي الصلاحية مرتبط بالمستأجر ([`KybInviteService`](../apps/api/src/modules/kyb/kyb-invite.service.ts)) — لا صفحة عامة قابلة للتخمين. **White-label** (شعار/لون الوسيط من الإعدادات) + حقل UNN + هوية المفوّض + **مربّع موافقة صريحة** + إرسال. تنادي backend فقط.
-2. **من صفحة العميل** ([`clients/[id]`](../apps/web/src/app/[locale]/tenant/clients/[id]/page.tsx)): زرّ «بدء التحقّق (KYB)» للمنشآت — نفس التدفّق، `source=broker_initiated`، يربط النتيجة بالعميل القائم.
+2. **من صفحة العميل** ([`clients/[id]`](../apps/web/src/app/[locale]/tenant/clients/[id]/page.tsx)): زرّ «بدء التحقّق (KYB)» للمنشآت — نفس التدفّق، `source=broker_initiated`، يربط النتيجة بالعميل القائم. وفي **نموذج «عميل جديد»** زرّ **«تحقّق عبر وزارة التجارة»** (`POST /kyb/lookup` — بحث تعبئة لا يُخزَّن) يملأ حقول النموذج ببيانات Lean بجانب زرّ «البيانات المفتوحة».
 3. **طابور Onboarding** ([`/tenant/onboarding`](../apps/web/src/app/[locale]/tenant/onboarding/page.tsx)): كل الطلبات الواردة بحالاتها (**حتى الفاشلة تظهر** مرفوضةً بالسبب)؛ التفاصيل في أقسام (هوية الشركة · الملّاك · الإدارة · **العنوان الوطني** الكامل مُتحقَّق + خريطة) + **بادج سلطة التوقيع**؛ **اعتماد** (⇒ عميل فعليّ يُنشأ/يُربط ويُثرى) أو **رفض** (بسبب). رابط الدعوة له أزرار نسخ/فتح/مشاركة.
 
 **تبويب «التحقّق الحكومي»**: دُمجت أدوات صفحة التحقّق القديمة (أرصدة العمليات · KYC يقين · السجل التجاري من البيانات المفتوحة · سجلّ العمليات) داخل صفحة الاستقبال كتبويب ثانٍ ([`GovVerificationPanel`](../apps/web/src/components/verification/GovVerificationPanel.tsx))؛ صفحة `/tenant/verification` صارت إعادة توجيه.

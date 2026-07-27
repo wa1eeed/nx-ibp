@@ -870,6 +870,7 @@ curl -X POST http://localhost:4000/staff \
 |---|---|---|
 | `GET /kyb/status` · `GET /kyb/onboarding[/:id]` | `clients:read` | تهيئة Lean · طابور الاستقبال · تفاصيل تحقّق (extracted) |
 | `POST /kyb/verify` · `POST /kyb/invite` | `clients:create` | بدء تحقّق (broker_initiated، موافقة صريحة) · توليد رابط دعوة خارجي (توكن JWT موقّع) |
+| `POST /kyb/lookup` | `clients:create` | بحث تعبئة (وزارة التجارة عبر Lean) لملء نموذج «عميل جديد» — لا يُخزَّن |
 | `POST /kyb/onboarding/:id/review` | `clients:update` | اعتماد (ينشئ/يربط عميلًا) / رفض (بسبب) |
 | `GET /kyb/external/:token` · `POST /kyb/external/submit` | عام | هوية الوسيط (White-label) · إرسال العميل (توكن + موافقة + rate-limit/CAPTCHA) |
 | `POST /kyb/webhook` | عام | مستقبِل ويبهوك Lean موقّع (HMAC-SHA512، رأس `lean-signature`) |
