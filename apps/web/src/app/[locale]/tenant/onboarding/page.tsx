@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { UserCheck, Plus, X, Link2, ShieldCheck, AlertTriangle, ShieldX, Building2, Users, Briefcase, MapPin, Check, Ban, Copy, Lock } from "lucide-react";
+import { UserCheck, Plus, X, Link2, ShieldCheck, AlertTriangle, ShieldX, Building2, Users, Briefcase, MapPin, Check, Ban, Copy, Lock, ExternalLink, Share2 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { api, getToken, ApiError } from "@/lib/api";
@@ -81,6 +81,13 @@ export default function OnboardingPage() {
     } catch (e) { setError(e instanceof ApiError ? e.message : "خطأ"); }
   }
 
+  async function shareInvite() {
+    if (!invite) return;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try { await navigator.share({ title: t("onboarding.shareTitle"), text: t("onboarding.shareText"), url: invite }); } catch { /* أُلغيت المشاركة */ }
+    } else { void navigator.clipboard?.writeText(invite); }
+  }
+
   async function review(action: "approve" | "reject") {
     if (!sel) return;
     let note: string | undefined;
@@ -115,10 +122,12 @@ export default function OnboardingPage() {
 
       {error ? <p className="mb-3 rounded-lg bg-danger-soft px-3 py-2 text-[12.5px] font-medium text-danger">{error}</p> : null}
       {invite ? (
-        <div className="mb-3 flex items-center gap-2 rounded-lg bg-info-soft/50 px-3 py-2 text-[12.5px] text-ink">
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-info-soft/50 px-3 py-2 text-[12.5px] text-ink">
           <Link2 size={15} className="shrink-0 text-info" />
-          <code className="flex-1 truncate" dir="ltr">{invite}</code>
+          <code className="min-w-0 flex-1 truncate" dir="ltr">{invite}</code>
           <button onClick={() => { void navigator.clipboard?.writeText(invite); }} className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-[11.5px] text-muted hover:bg-surface-2"><Copy size={12} /> {t("onboarding.copy")}</button>
+          <a href={invite} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-[11.5px] text-muted hover:bg-surface-2"><ExternalLink size={12} /> {t("onboarding.open")}</a>
+          <button onClick={shareInvite} className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-[11.5px] text-muted hover:bg-surface-2"><Share2 size={12} /> {t("onboarding.share")}</button>
         </div>
       ) : null}
 

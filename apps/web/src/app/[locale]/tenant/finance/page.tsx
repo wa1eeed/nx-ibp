@@ -19,7 +19,7 @@ interface Overview {
   health: { gwp: number; policyCount: number; effectiveCommissionRate: number; avgIncomePerPolicy: number; commissionCollectedPct: number; commissionReceived: number; commissionOutstanding: number; receivables: number; trustToRemit: number; lossRatio: number; settledClaims: number };
   trend: Array<{ month: string; revenue: number; expense: number; net: number }>;
 }
-interface Coa { id: string; code: string; name: string; level: number; isOnBalance: boolean; isLocked: boolean; accountType: string | null }
+interface Coa { id: string; code: string; name: string; level: number; isOnBalance: boolean; isLocked: boolean; accountType: string | null; clientId: string | null }
 interface Invoice { id: string; sequenceNo: string | null; kind: string; party: string; insurerName: string | null; netAmount: string | null; vatAmount: string | null; totalAmount: string | null; status: string | null; zatca: { qr: string; uuid: string; hash: string } }
 interface PayRow { insurer: string; payable: number; settled: number; outstanding: number; count: number }
 interface Payables { rows: PayRow[]; summary: { payable: number; settled: number; outstanding: number } }
@@ -83,6 +83,31 @@ export default function FinancePage() {
   const [done, setDone] = useState("");
   const [open, setOpen] = useState("");
   const [tab, setTab] = useState<FinanceTab>("overview");
+  const [acctParent, setAcctParent] = useState("");
+  const [acctName, setAcctName] = useState("");
+  const [acctBusy, setAcctBusy] = useState(false);
+  const [acctErr, setAcctErr] = useState("");
+
+  const reloadCoa = () => {
+    void api<Coa[]>("/finance/coa").then(setCoa).catch(() => undefined);
+    void api<PostAccount[]>("/finance/posting-accounts").then(setPostAccts).catch(() => undefined);
+  };
+  async function addAccount() {
+    if (!acctParent || acctName.trim().length < 2) return;
+    setAcctBusy(true); setAcctErr("");
+    try {
+      await api("/finance/accounts", { method: "POST", body: JSON.stringify({ parentId: acctParent, name: acctName.trim() }) });
+      setAcctName(""); setAcctParent(""); reloadCoa();
+    } catch (e) { setAcctErr(e instanceof ApiError ? e.message : "خطأ"); }
+    finally { setAcctBusy(false); }
+  }
+  async function renameAccount(id: string, current: string) {
+    const name = window.prompt(t("finance.coaManage.renamePrompt"), current);
+    if (!name || name.trim() === current || name.trim().length < 2) return;
+    setAcctErr("");
+    try { await api(`/finance/accounts/${id}`, { method: "PUT", body: JSON.stringify({ name: name.trim() }) }); reloadCoa(); }
+    catch (e) { setAcctErr(e instanceof ApiError ? e.message : "خطأ"); }
+  }
 
   const load = useCallback(() => {
     void api<Summary>("/finance/summary").then(setS).catch(() => undefined);
@@ -291,10 +316,28 @@ export default function FinancePage() {
       {/* شجرة الحسابات */}
       {tab === "coa" ? (
       <section className="overflow-hidden rounded-card border border-line bg-card shadow-card">
-        <div className="border-b border-line px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-ink">{t("finance.coa")}</h2>
-          <p className="text-[12px] text-subtle">{t("finance.coaSub")}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3.5">
+          <div>
+            <h2 className="text-[15px] font-semibold text-ink">{t("finance.coa")}</h2>
+            <p className="text-[12px] text-subtle">{t("finance.coaSub")}</p>
+          </div>
         </div>
+        {/* إضافة حساب ترحيل مخصّص — تحت عنوان قائم (الكود يُولَّد آليًّا) */}
+        {canWrite ? (
+          <div className="flex flex-wrap items-end gap-2 border-b border-line bg-surface-2/30 px-5 py-3">
+            <label className="flex flex-col gap-1"><span className="text-[11px] text-subtle">{t("finance.coaManage.parent")}</span>
+              <select value={acctParent} onChange={(e) => setAcctParent(e.target.value)} className="h-9 rounded-lg border border-line bg-card px-2 text-[12.5px] text-ink">
+                <option value="">{t("finance.coaManage.pickParent")}</option>
+                {coa.filter((a) => a.level <= 2 && !a.clientId).map((a) => <option key={a.id} value={a.id}>{fmtCode(a.code)} · {a.name}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1"><span className="text-[11px] text-subtle">{t("finance.coaManage.name")}</span>
+              <input value={acctName} onChange={(e) => setAcctName(e.target.value)} placeholder={t("finance.coaManage.namePlaceholder")} className="h-9 w-56 rounded-lg border border-line bg-card px-3 text-[12.5px] text-ink" />
+            </label>
+            <button onClick={addAccount} disabled={acctBusy || !acctParent || acctName.trim().length < 2} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary-strong px-3.5 text-[12.5px] font-semibold text-primary-fg hover:bg-primary disabled:opacity-50"><Plus size={15} /> {acctBusy ? "…" : t("finance.coaManage.add")}</button>
+            {acctErr ? <span className="text-[12px] font-medium text-danger">{acctErr}</span> : null}
+          </div>
+        ) : null}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px]">
             <thead><tr className="border-b border-line text-[11px] uppercase tracking-wide text-subtle">
@@ -302,6 +345,7 @@ export default function FinancePage() {
               <th className="px-5 py-3 text-start font-semibold">{t("finance.col.account")}</th>
               <th className="px-5 py-3 text-start font-semibold">{t("finance.col.type")}</th>
               <th className="px-5 py-3 text-start font-semibold">{t("finance.col.balance")}</th>
+              <th className="px-5 py-3"></th>
             </tr></thead>
             <tbody className="divide-y divide-line">
               {coaPage.pageItems.map((a) => (
@@ -310,6 +354,7 @@ export default function FinancePage() {
                   <td className="px-5 py-2.5 text-[13px] text-ink">{a.name} {a.isLocked ? <span className="text-[10px] text-subtle">🔒</span> : null}</td>
                   <td className="px-5 py-2.5 text-[12px] text-muted">{a.accountType ?? "—"}</td>
                   <td className="px-5 py-2.5"><Badge tone={a.isOnBalance ? "info" : "warning"}>{a.isOnBalance ? t("finance.onBalance") : t("finance.offBalanceTag")}</Badge></td>
+                  <td className="px-5 py-2.5 text-end">{canWrite && !a.isLocked && !a.clientId ? <button onClick={() => renameAccount(a.id, a.name)} title={t("finance.coaManage.rename")} className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-[11.5px] text-muted hover:bg-surface-2"><Pencil size={12} /></button> : null}</td>
                 </tr>
               ))}
             </tbody>

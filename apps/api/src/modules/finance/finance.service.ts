@@ -857,6 +857,42 @@ export class FinanceService {
       .map((a) => ({ code: a.code, name: a.name, accountType: a.accountType, isOnBalance: a.isOnBalance }));
   }
 
+  /**
+   * **إضافة حساب ترحيل مخصّص** تحت عنوان قائم — الكود يُولَّد آليًّا (زوج التالي تحت الأب)،
+   * والنوع والفصل الائتماني يُورَثان من الأب. حواجز: أب موجود · كود فريد · لا تجاوز 99 فرعًا.
+   */
+  async createAccount(tenantId: string, userId: string, dto: { parentId: string; name: string }) {
+    const parent = await this.prisma.chartOfAccount.findFirst({ where: { id: dto.parentId, tenantId }, select: { id: true, code: true, level: true, accountType: true, isOnBalance: true } });
+    if (!parent) throw new NotFoundException("الحساب الأب غير موجود");
+    const name = (dto.name ?? "").trim();
+    if (name.length < 2) throw new BadRequestException("اسم الحساب قصير جدًّا");
+    const prefixLen = parent.level * 2; // كل مستوى رقمان
+    const children = await this.prisma.chartOfAccount.findMany({ where: { parentId: parent.id }, select: { code: true } });
+    const maxSeg = children.reduce((m, c) => Math.max(m, Number(c.code.slice(prefixLen, prefixLen + 2)) || 0), 0);
+    const nextSeg = maxSeg + 1;
+    if (nextSeg > 99) throw new BadRequestException("تجاوز الحدّ الأقصى للحسابات الفرعية تحت هذا الأب");
+    const code = (parent.code.slice(0, prefixLen) + String(nextSeg).padStart(2, "0")).padEnd(17, "0");
+    const account = await this.prisma.chartOfAccount.create({
+      data: { tenantId, code, name, level: parent.level + 1, parentId: parent.id, accountType: parent.accountType, isOnBalance: parent.isOnBalance, isLocked: false },
+      select: { id: true, code: true, name: true, level: true, accountType: true, isOnBalance: true, isLocked: true },
+    });
+    await this.audit.log({ tenantId, userId, action: "create", entity: "coa_account", entityId: account.id, meta: { code, name, parent: parent.code } });
+    return account;
+  }
+
+  /** إعادة تسمية حساب — للحسابات غير المقفلة وغير التحليلية (حساب عميل) فقط. */
+  async renameAccount(tenantId: string, userId: string, id: string, name: string) {
+    const acc = await this.prisma.chartOfAccount.findFirst({ where: { id, tenantId }, select: { id: true, isLocked: true, clientId: true } });
+    if (!acc) throw new NotFoundException("الحساب غير موجود");
+    if (acc.isLocked) throw new ConflictException("لا يمكن تعديل حساب عنوان مقفل");
+    if (acc.clientId) throw new ConflictException("لا يمكن تعديل حساب عميل تحليلي");
+    const trimmed = (name ?? "").trim();
+    if (trimmed.length < 2) throw new BadRequestException("اسم الحساب قصير جدًّا");
+    const account = await this.prisma.chartOfAccount.update({ where: { id }, data: { name: trimmed }, select: { id: true, code: true, name: true } });
+    await this.audit.log({ tenantId, userId, action: "update", entity: "coa_account", entityId: id, meta: { name: trimmed } });
+    return account;
+  }
+
   /** السندات اليدوية (JRV·PYV·RCV·DPV) — المُدخلة يدويًا بكل حالاتها (مسودّة/مرحَّل)؛ تُستثنى القيود الآلية. */
   journalVouchers() {
     return this.prisma.voucher.findMany({

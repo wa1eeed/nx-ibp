@@ -4,6 +4,7 @@ import { RecordReceiptDto } from "./dto/record-receipt.dto";
 import { CancelPolicyDto } from "./dto/cancel-policy.dto";
 import { SettleInsurerDto } from "./dto/settle-insurer.dto";
 import { CreateJournalDto, CreateVoucherDto, UpdateVoucherDto } from "./dto/create-journal.dto";
+import { CreateAccountDto, RenameAccountDto } from "./dto/account.dto";
 import { SettleCommissionDto } from "./dto/settle-commission.dto";
 import { CreateInstallmentPlanDto } from "./dto/installments.dto";
 import { RefundCreditNoteDto } from "./dto/refund-credit-note.dto";
@@ -64,6 +65,20 @@ export class FinanceController {
   @Get("posting-accounts")
   postingAccounts() {
     return this.finance.postingAccounts();
+  }
+
+  // إدارة شجرة الحسابات — إضافة حساب ترحيل مخصّص + إعادة تسمية (لغير المقفلة)
+  @Authorize({ module: "finance", action: "create", entitlement: "module.finance" })
+  @HttpCode(201)
+  @Post("accounts")
+  createAccount(@CurrentUser("tenantId") tenantId: string, @CurrentUser("userId") userId: string, @Body() dto: CreateAccountDto) {
+    return this.finance.createAccount(tenantId, userId, dto);
+  }
+
+  @Authorize({ module: "finance", action: "update", entitlement: "module.finance" })
+  @Put("accounts/:id")
+  renameAccount(@CurrentUser("tenantId") tenantId: string, @CurrentUser("userId") userId: string, @Param("id") id: string, @Body() dto: RenameAccountDto) {
+    return this.finance.renameAccount(tenantId, userId, id, dto.name);
   }
 
   @Authorize({ module: "finance", action: "read", entitlement: "module.finance" })
