@@ -33,7 +33,8 @@ async function bootstrap() {
 
   // حدّ حجم الجسم (لا رفع ملفات عبر الـ API — التخزين عبر روابط موقّتة مباشِرة للدلو)
   const BODY_LIMIT = process.env.API_BODY_LIMIT ?? "2mb";
-  app.use(json({ limit: BODY_LIMIT }));
+  // حفظ الجسم الخام (rawBody) للتحقّق من توقيع ويبهوك Lean (HMAC-SHA512 على الحمولة الأصلية)
+  app.use(json({ limit: BODY_LIMIT, verify: (req, _res, buf) => { (req as unknown as { rawBody?: string }).rawBody = buf.toString("utf8"); } }));
   app.use(urlencoded({ extended: true, limit: BODY_LIMIT }));
 
   // أمان: ترويسات HTTP آمنة + HSTS صريح (فرض HTTPS) + إخفاء بصمة الخادم

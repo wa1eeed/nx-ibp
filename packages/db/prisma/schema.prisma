@@ -87,6 +87,8 @@ model Tenant {
   invoices             Invoice[]
   commissions          Commission[]
   verificationChecks   VerificationCheck[]
+  kybVerifications     KybVerification[]
+  onboardingRequests   OnboardingRequest[]
   documents            Document[]
   auditLogs            AuditLog[]
   requestBlockRows     RequestBlockRow[]
@@ -264,19 +266,19 @@ enum EntitlementMode {
 }
 
 model Subscription {
-  id        String          @id @default(cuid())
-  tenantId  String          @unique
-  tenant    Tenant          @relation(fields: [tenantId], references: [id])
-  planId    String
-  plan      Plan            @relation(fields: [planId], references: [id])
-  cycle     BillingCycle    @default(MONTHLY)
-  seatsUsed Int             @default(0)
+  id            String          @id @default(cuid())
+  tenantId      String          @unique
+  tenant        Tenant          @relation(fields: [tenantId], references: [id])
+  planId        String
+  plan          Plan            @relation(fields: [planId], references: [id])
+  cycle         BillingCycle    @default(MONTHLY)
+  seatsUsed     Int             @default(0)
   // المقاعد المرخّصة (المخصّصة عند التسجيل + المشتراة لاحقًا) = الحدّ الأقصى للمستخدمين النشطين.
   // نموذج مسبق الدفع: لا يُضاف مستخدم يتجاوزها حتى تُرفَع الرخصة (شراء مقاعد). أثناء التجربة = المقاعد المختارة عند التسجيل.
-  seatsLicensed Int         @default(1)
-  startedAt DateTime        @default(now())
-  renewsAt  DateTime?
-  addons    AddonPurchase[]
+  seatsLicensed Int             @default(1)
+  startedAt     DateTime        @default(now())
+  renewsAt      DateTime?
+  addons        AddonPurchase[]
 }
 
 enum BillingCycle {
@@ -425,11 +427,11 @@ enum UserStatus {
 }
 
 model Role {
-  id                    String       @id @default(cuid())
+  id                    String                   @id @default(cuid())
   tenantId              String // الأدوار قابلة للتخصيص لكل مستأجر
-  tenant                Tenant       @relation(fields: [tenantId], references: [id])
+  tenant                Tenant                   @relation(fields: [tenantId], references: [id])
   name                  String // المدير العام، مدير المبيعات ...
-  isPreset              Boolean      @default(false)
+  isPreset              Boolean                  @default(false)
   permissions           Permission[]
   users                 User[]
   defaultForDepartments Department[]
@@ -493,16 +495,16 @@ model Permission {
 // ============================================================
 
 model TenantConfig {
-  id              String   @id @default(cuid())
-  tenantId        String   @unique
-  tenant          Tenant   @relation(fields: [tenantId], references: [id])
-  enabledProducts String[] // أكواد الفروع المفعّلة من كتالوج المنتجات
-  sequenceFormats Json? // صيغ أرقام التسلسل
-  emailTemplates  Json? // قوالب الإيميلات
-  approvalChains  Json? // سلاسل الاعتماد
-  securityPolicy  Json? // سياسة الأمان على مستوى الشركة (إلزام MFA…)
+  id               String   @id @default(cuid())
+  tenantId         String   @unique
+  tenant           Tenant   @relation(fields: [tenantId], references: [id])
+  enabledProducts  String[] // أكواد الفروع المفعّلة من كتالوج المنتجات
+  sequenceFormats  Json? // صيغ أرقام التسلسل
+  emailTemplates   Json? // قوالب الإيميلات
+  approvalChains   Json? // سلاسل الاعتماد
+  securityPolicy   Json? // سياسة الأمان على مستوى الشركة (إلزام MFA…)
   operationsPolicy Json? // §6.4 — سياسات التشغيل (مدّة حق العدول freeLookDays…)
-  branding        Json? // الشعار والألوان
+  branding         Json? // الشعار والألوان
 }
 
 model Branch {
@@ -957,21 +959,21 @@ enum PolicyStatus {
 
 // طلب خدمة العميل (المرحلة 6): إضافة/حذف/تعديل على وثيقة سارية
 model ServiceRequest {
-  id         String        @id @default(cuid())
-  tenantId   String
-  tenant     Tenant        @relation(fields: [tenantId], references: [id])
-  sequenceNo String? // RQ-2026-1001
-  clientId   String?
-  policyId   String?
-  type       String // addition | deletion | amendment | inquiry | renewal
-  subject    String?
-  status     ServiceStatus @default(OPEN)
-  priority   String        @default("normal") // low | normal | high | urgent
-  assigneeId     String? // الموظف المُسنَد إليه معالجة الطلب
-  details        Json?
+  id              String        @id @default(cuid())
+  tenantId        String
+  tenant          Tenant        @relation(fields: [tenantId], references: [id])
+  sequenceNo      String? // RQ-2026-1001
+  clientId        String?
+  policyId        String?
+  type            String // addition | deletion | amendment | inquiry | renewal
+  subject         String?
+  status          ServiceStatus @default(OPEN)
+  priority        String        @default("normal") // low | normal | high | urgent
+  assigneeId      String? // الموظف المُسنَد إليه معالجة الطلب
+  details         Json?
   sentToInsurerAt DateTime? // آخر إرسال لخطاب التعديل لشركة التأمين
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @default(now()) @updatedAt
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @default(now()) @updatedAt
 
   @@index([tenantId])
   @@index([tenantId, assigneeId, status])
@@ -986,21 +988,21 @@ enum ServiceStatus {
 
 // المطالبات (المرحلة 6): استقبال ← تحقّق ← رفع للمؤمِّن ← تسوية ← إغلاق
 model Claim {
-  id            String      @id @default(cuid())
-  tenantId      String
-  tenant        Tenant      @relation(fields: [tenantId], references: [id])
-  sequenceNo    String? // CL-2026-1001
-  clientId      String?
-  policyId      String?
-  insurerName   String?
-  incidentDate  DateTime?
-  claimedAmount Decimal?    @db.Decimal(14, 2)
-  deductible    Decimal?    @db.Decimal(14, 2)
-  settledAmount Decimal?    @db.Decimal(14, 2)
-  status        ClaimStatus @default(RECEIVED)
-  details       Json?
+  id              String      @id @default(cuid())
+  tenantId        String
+  tenant          Tenant      @relation(fields: [tenantId], references: [id])
+  sequenceNo      String? // CL-2026-1001
+  clientId        String?
+  policyId        String?
+  insurerName     String?
+  incidentDate    DateTime?
+  claimedAmount   Decimal?    @db.Decimal(14, 2)
+  deductible      Decimal?    @db.Decimal(14, 2)
+  settledAmount   Decimal?    @db.Decimal(14, 2)
+  status          ClaimStatus @default(RECEIVED)
+  details         Json?
   sentToInsurerAt DateTime? // آخر إرسال لتفاصيل/متابعة المطالبة لشركة التأمين
-  createdAt     DateTime    @default(now())
+  createdAt       DateTime    @default(now())
 
   @@index([tenantId])
 }
@@ -1744,4 +1746,50 @@ model AuditLog {
 
   @@index([tenantId])
   @@index([createdAt])
+}
+
+// تحقّق العميل الشركة (KYB) عبر Lean Tech — محرّك موحّد تستهلكه ٣ نقاط دخول
+// (رابط خارجي · بدء من صفحة العميل · طابور Onboarding). معزول بالمستأجر ومُدقَّق.
+// الرد الخام مشفّر at-rest؛ extracted منظّم للعرض (الهوية تُخفى بـDLP لغير المخوّلين).
+model KybVerification {
+  id                 String    @id @default(cuid())
+  tenantId           String
+  tenant             Tenant    @relation(fields: [tenantId], references: [id])
+  clientId           String? // يُربط بالعميل بعد إنشائه عند الاعتماد
+  unn                String // الرقم الوطني الموحّد للمنشأة
+  authorizedPersonId String? // هوية الشخص المفوّض (لمطابقة صلاحيات التوقيع)
+  source             String    @default("broker_initiated") // external_link | broker_initiated
+  status             String    @default("pending") // pending | data_retrieved | under_review | approved | rejected
+  leanResultsId      String? // results_id من Lean (آخر نداء ناجح)
+  rawResponseEnc     String? // كامل رد Lean (FULL+CONTRACT+ADDRESS+managers) مشفّر AES-256-GCM
+  extracted          Json? // منظّم: { company, owners[], managers[], address, signatory_authority }
+  consentGiven       Boolean   @default(false)
+  consentText        String? // نصّ الموافقة الصريحة المعروض وقت الجلب
+  consentAt          DateTime?
+  consentIp          String? // عنوان IP للموافقة (شرط قانوني، خصوصًا الرابط الخارجي)
+  reviewedBy         String? // المستخدم الذي اعتمد/رفض
+  reviewNote         String? // سبب الرفض / ملاحظة المراجعة
+  reviewedAt         DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  onboardingRequest OnboardingRequest?
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, unn])
+}
+
+// طابور مراجعة الموظف — كل طلب تحقّق وارد (من الرابط أو الموظف) بحالته.
+model OnboardingRequest {
+  id                String          @id @default(cuid())
+  tenantId          String
+  tenant            Tenant          @relation(fields: [tenantId], references: [id])
+  kybVerificationId String          @unique
+  kyb               KybVerification @relation(fields: [kybVerificationId], references: [id])
+  clientName        String? // اسم الشركة من البيانات المستخرجة (للعرض في الطابور)
+  status            String          @default("under_review") // under_review | approved | rejected
+  submittedAt       DateTime        @default(now())
+
+  @@index([tenantId, status])
 }

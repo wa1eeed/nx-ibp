@@ -29,6 +29,7 @@ import { ServiceModule } from "./modules/service/service.module";
 import { ClaimsModule } from "./modules/claims/claims.module";
 import { RenewalsModule } from "./modules/renewals/renewals.module";
 import { VerificationModule } from "./modules/verification/verification.module";
+import { KybModule } from "./modules/kyb/kyb.module";
 import { PlatformModule } from "./modules/platform/platform.module";
 import { PortalModule } from "./modules/portal/portal.module";
 import { ReportsModule } from "./modules/reports/reports.module";
@@ -96,6 +97,7 @@ import { WebhooksModule } from "./modules/webhooks/webhooks.module";
     ClaimsModule,
     RenewalsModule,
     VerificationModule,
+    KybModule,
     PlatformModule,
     PortalModule,
     ReportsModule,
