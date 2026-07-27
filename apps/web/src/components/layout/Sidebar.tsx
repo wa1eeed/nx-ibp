@@ -39,6 +39,7 @@ import {
   CalendarDays,
   FileSpreadsheet,
   Clock,
+  UserCheck,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -91,6 +92,7 @@ const ICONS: Record<string, LucideIcon> = {
   CalendarDays,
   FileSpreadsheet,
   Clock,
+  UserCheck,
 };
 
 type Perms = Record<string, { access?: boolean }>;

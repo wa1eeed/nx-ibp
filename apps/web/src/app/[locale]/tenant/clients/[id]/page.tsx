@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { ArrowRight, FileCheck2, ClipboardList, FileText, FolderOpen, Receipt, Clock, Send, ShieldOff, UserPlus, Copy, Check, KeyRound } from "lucide-react";
+import { ArrowRight, FileCheck2, ClipboardList, FileText, FolderOpen, Receipt, Clock, Send, ShieldOff, ShieldCheck, UserPlus, Copy, Check, KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { api, ApiError, getToken } from "@/lib/api";
@@ -45,6 +45,7 @@ export default function ClientDetailPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   const [note, setNote] = useState("");
   const [canErase, setCanErase] = useState(false);
+  const [canStartKyb, setCanStartKyb] = useState(false);
 
   const load = useCallback(async () => {
     try { setOv(await api<Overview>(`/clients/${id}/overview`)); } catch { /* تجاهل */ }
@@ -52,8 +53,8 @@ export default function ClientDetailPage() {
   useEffect(() => { if (getToken()) void load(); }, [load]);
   useEffect(() => {
     if (!getToken()) return;
-    void api<{ permissions?: Record<string, { delete?: boolean }> }>("/auth/me")
-      .then((me) => setCanErase(me.permissions?.clients?.delete === true))
+    void api<{ permissions?: Record<string, { delete?: boolean; create?: boolean }> }>("/auth/me")
+      .then((me) => { setCanErase(me.permissions?.clients?.delete === true); setCanStartKyb(me.permissions?.clients?.create === true); })
       .catch(() => undefined);
   }, []);
 
@@ -110,6 +111,11 @@ export default function ClientDetailPage() {
         </div>
         <div className="flex items-center gap-2">
           {c.complianceStatus ? <Badge tone={c.complianceStatus === "APPROVED" ? "success" : c.complianceStatus === "REJECTED" ? "danger" : "warning"}>{c.complianceStatus}</Badge> : null}
+          {c.type === "CORPORATE" && !c.erasedAt && canStartKyb ? (
+            <Link href={`/tenant/onboarding?clientId=${c.id}&unn=${c.crNumber ?? ""}`} className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/5 px-3 py-1.5 text-[12px] font-semibold text-primary hover:bg-primary/10">
+              <ShieldCheck size={14} /> {t("startKyb")}
+            </Link>
+          ) : null}
           {c.erasedAt ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-semibold text-subtle"><ShieldOff size={12} /> {t("erase.badge")}</span>
           ) : canErase ? (

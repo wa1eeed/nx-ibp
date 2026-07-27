@@ -181,6 +181,7 @@
     "crm": "CRM",
     "clients": "Clients",
     "verification": "Verification",
+    "onboarding": "Onboarding",
     "requests": "Requests",
     "underwriting": "Underwriting",
     "policies": "Policies",
@@ -2337,6 +2338,7 @@
     }
   },
   "client360": {
+    "startKyb": "Start verification (KYB)",
     "erase": {
       "action": "Erase data (PDPL)",
       "title": "Erase client personal data",
@@ -2859,6 +2861,40 @@
       "noActivity": "No activity yet",
       "notFound": "Request not found"
     }
+  },
+  "onboarding": {
+    "title": "Client onboarding (KYB)",
+    "subtitle": "Verify the corporate client against official records, then approve and create it in the platform",
+    "locked": "Clients module is not enabled in your plan",
+    "empty": "No incoming verification requests yet",
+    "unnamed": "Unnamed entity",
+    "start": "Start verification",
+    "cancel": "Cancel",
+    "inviteLink": "External invite link",
+    "copy": "Copy",
+    "unn": "Unified national number",
+    "person": "Authorized person ID (optional)",
+    "runVerify": "Verify now",
+    "consentText": "The client explicitly consents to retrieving its entity data from official records (Ministry of Commerce via Lean) for verification and onboarding.",
+    "consentRequired": "Explicit client consent is required before verification",
+    "detailTitle": "Verification data",
+    "noData": "Could not retrieve data from the official source",
+    "rejectPrompt": "Rejection reason:",
+    "reject": "Reject",
+    "approve": "Approve & create client",
+    "approvedNote": "Approved — client created and linked.",
+    "rejectedNote": "Request rejected",
+    "source": { "external_link": "External link", "broker_initiated": "Staff-initiated" },
+    "st": { "pending": "Fetching", "data_retrieved": "Data retrieved", "under_review": "Under review", "approved": "Approved", "rejected": "Rejected" },
+    "sig": {
+      "label": "Authorized person's signing authority",
+      "none": "No authorized person provided",
+      "individual": "Authorized to sign alone",
+      "joint": "Requires joint signature",
+      "unauthorized": "Not authorized / no match"
+    },
+    "sec": { "company": "Company identity", "signatory": "Signing authority", "owners": "Owners & partners", "managers": "Management & signatories", "address": "National address" },
+    "f": { "name": "Name", "cr": "CR number", "status": "Status", "form": "Legal form", "capital": "Capital", "activity": "Activity", "wayOfWork": "Management method" }
   },
   "claims": {
     "title": "Claims",
