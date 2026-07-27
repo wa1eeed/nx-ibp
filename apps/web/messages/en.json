@@ -2862,6 +2862,23 @@
       "notFound": "Request not found"
     }
   },
+  "kybLanding": {
+    "subtitle": "Business verification",
+    "title": "Verify your company details",
+    "intro": "Enter your company's unified national number to retrieve its official records and complete onboarding.",
+    "unn": "Company unified national number",
+    "person": "Authorized person ID (optional)",
+    "consent": "I explicitly consent to retrieving my company data from official records (Ministry of Commerce via Lean) for verification and onboarding.",
+    "consentRequired": "Explicit consent is required to continue",
+    "submit": "Verify & submit",
+    "submitting": "Submitting…",
+    "privacyNote": "Your data is handled confidentially and used only for verification.",
+    "networkError": "Could not reach the server, please try again.",
+    "doneTitle": "Received successfully",
+    "doneBody": "We received your request and it is under review. We'll be in touch soon.",
+    "invalidTitle": "Invalid link",
+    "invalidBody": "This invite link has expired or is invalid. Contact the broker for a new link."
+  },
   "onboarding": {
     "title": "Client onboarding (KYB)",
     "subtitle": "Verify the corporate client against official records, then approve and create it in the platform",
