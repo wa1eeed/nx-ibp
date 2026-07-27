@@ -13,7 +13,9 @@
 
 ## 1. المبدأ المعماري
 
-**محرّك KYB موحّد واحد** ([`KybService`](../apps/api/src/modules/kyb/kyb.service.ts)) هو قلب النظام؛ تستهلكه نقاط الدخول الثلاث (رابط خارجي · صفحة العميل · طابور Onboarding). **كل نداءات Lean من الخادم فقط** — مفتاح Lean لا يظهر في أي واجهة إطلاقًا. المفاتيح **منصّية عبر البيئة** (تطبيق Lean واحد لـIBP)، والعزل بـ`tenant_id` على سجلات KYB.
+**محرّك KYB موحّد واحد** ([`KybService`](../apps/api/src/modules/kyb/kyb.service.ts)) هو قلب النظام؛ تستهلكه نقاط الدخول الثلاث (رابط خارجي · صفحة العميل · طابور Onboarding). **كل نداءات Lean من الخادم فقط** — مفتاح Lean لا يظهر في أي واجهة إطلاقًا. الإعداد **منصّي**: يُدار من **لوحة السوبر أدمن** ([`/admin/lean`](../apps/web/src/app/[locale]/admin/lean/page.tsx) — مبدّل بيئة Sandbox/Production + مفاتيح مشفّرة at-rest، انظر [docs/38 §3-ب](./38-super-admin-console.md)) ويقرأ منه `LeanService` **أولاً** ثم يتراجع لمتغيّرات البيئة (`LEAN_*`). العزل بـ`tenant_id` على سجلات KYB.
+
+**عرض موحّد**: مكوّن [`KybExtractedView`](../apps/web/src/components/kyb/KybExtractedView.tsx) يعرض **كل** حقول `extracted` (هوية الشركة كاملة · التواصل · الملّاك · الإدارة · الحوكمة · العنوان · التوقيع)، وتستهلكه **صفحة الاستقبال وصفحة العميل معًا** فتتطابقان بالبناء.
 
 ## 2. تكامل Lean
 

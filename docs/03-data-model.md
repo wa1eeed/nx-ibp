@@ -1007,6 +1007,7 @@ erDiagram
 - **`KybVerification`** — تحقّق منشأة: `tenantId`(FK) · `clientId?`(يُربط عند الاعتماد) · `unn`(الرقم الموحّد) · `authorizedPersonId?` · `source`(external_link|broker_initiated) · `status`(pending→data_retrieved→under_review→approved|rejected) · `leanResultsId?` · **`rawResponseEnc?`**(رد Lean الخام مشفّر AES-256-GCM) · **`extracted Json?`**(منظّم: company/owners[]/managers[]/address/signatory_authority) · `consentGiven`/`consentText`/`consentAt`/`consentIp`(الموافقة الصريحة) · `reviewedBy`/`reviewNote`/`reviewedAt` · `createdAt`/`updatedAt`. فهارس: `[tenantId]` · `[tenantId,status]` · `[tenantId,unn]`.
 - **`OnboardingRequest`** — طابور مراجعة الموظف: `tenantId`(FK) · `kybVerificationId`(FK فريد) · `clientName?` · `status`(under_review|approved|rejected) · `submittedAt`. فهرس `[tenantId,status]`.
 - علاقات `Tenant`: `kybVerifications`/`onboardingRequests`. الهجرة: **`kyb_verification`**.
+- **`PlatformLeanSettings`** (singleton، على مستوى المنصّة لا المستأجر) — إعداد تكامل Lean يديره السوبر أدمن: `environment`(sandbox|production) · `sandboxClientId`/`sandboxClientSecretEnc` · `productionClientId`/`productionClientSecretEnc` · `webhookSecretEnc` (كل الأسرار **مشفّرة at-rest**) · `updatedAt`. يقرأ منه `LeanService` أولاً ثم يتراجع لمتغيّرات البيئة. الهجرة: **`platform_lean_settings`**.
 
 ## انظر أيضاً
 - [`docs/01-overview.md`](./01-overview.md) — الرؤية ونموذج العمل وعائلات التأمين.

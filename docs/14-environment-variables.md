@@ -28,7 +28,7 @@
 | `STORAGE_ACCESS_KEY` | مفتاح الوصول | — | المستندات | 5 |
 | `STORAGE_SECRET_KEY` | المفتاح السرّي | — | المستندات | 5 |
 | `PRESIGNED_URL_EXPIRY_SECONDS` | صلاحية الرابط الموقّت (ثوانٍ) | `300` (5 دقائق) | المستندات | 5 |
-| `LEAN_CLIENT_ID` | معرّف تطبيق Lean (KYB) — منصّي | — | وحدة KYB / LeanService | 9 |
+| `LEAN_CLIENT_ID` | معرّف تطبيق Lean (KYB) — منصّي · **بديل**: تُقرأ إعدادات Lean من لوحة السوبر أدمن ([`/admin/lean`](../apps/web/src/app/[locale]/admin/lean/page.tsx)) أولاً ثم هذه المتغيّرات | — | وحدة KYB / LeanService | 9 |
 | `LEAN_CLIENT_SECRET` | سرّ تطبيق Lean — **سرّي، لا يظهر في الواجهة/السجلّات** | — | LeanService | 9 |
 | `LEAN_ENV` | بيئة Lean | `sandbox` \| `production` | LeanService | 9 |
 | `LEAN_WEBHOOK_SECRET` | سرّ توقيع ويبهوك Lean (HMAC-SHA512) | — | KYB webhook | 9 |

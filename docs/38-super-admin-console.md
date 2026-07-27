@@ -43,6 +43,14 @@
 - **القالب**: زرّ يبني **CSV** (بترميز عربي — BOM) بأعمدة الداتاست القياسية + صفّ مثال (يُنشأ في المتصفّح، لا endpoint).
 - **الاستيراد**: رفع CSV يُحلَّل **في المتصفّح** ثم يُرسَل على **دُفعات (٢٠٠٠ صفّ/طلب، مع شريط تقدّم)** إلى `POST /platform/cr-registry/import` — [`importCrRegistry`](../apps/api/src/modules/platform/platform.service.ts) يستدعي `CrRegistryService.importRows` (**upsert برقم السجل**، ≤٥٠٠٠ صفّ/طلب، وسم `manual_<الملفّ>`، تدقيق `cr_registry`). التفصيل الكامل في [docs/23 §4-أ](./23-government-verification.md).
 
+## 3-ب. إعداد تكامل Lean (KYB) — البيئات والمفاتيح
+
+من `/admin/lean` ([`AdminLeanPage`](../apps/web/src/app/[locale]/admin/lean/page.tsx)) يضبط السوبر أدمن تكامل **Lean** لتحقّق الشركات دون إعادة نشر:
+- **مبدّل بيئة** Sandbox ⇄ Production (يحدّد المفاتيح الفعّالة).
+- مفاتيح **البيئتين معًا** (`client_id` + `client_secret`) + **سرّ الويبهوك** — كل الأسرار **مشفّرة at-rest** (AES-256-GCM) ولا تُعاد للواجهة.
+- **زر اختبار اتصال** (يجلب توكن OAuth2 ببيانات البيئة الفعّالة) + شارة جاهزية.
+- الخادم ([`PlatformLeanSettingsService`](../apps/api/src/modules/kyb/platform-lean-settings.service.ts)): `GET/PUT /platform/lean` · `POST /platform/lean/test`. و[`LeanService`](../apps/api/src/modules/kyb/lean.service.ts) يقرأ من هذا الإعداد **أولاً** ثم يتراجع لمتغيّرات البيئة (`LEAN_*`). التفصيل في [docs/41](./41-kyb-lean-onboarding.md).
+
 ## 4. إنهاء خدمة الموظف (المغادرة/الاستقالة) — على مستوى الشركة
 
 *(هذه قدرة لأدمن الشركة لا للمنصّة، لكنها جزء من إدارة الرخص.)* من ملف الموظف `/tenant/settings/staff/[id]` — [`offboard`](../apps/api/src/modules/staff/staff.service.ts) عبر `POST /staff/:id/offboard` (`settings.delete`):

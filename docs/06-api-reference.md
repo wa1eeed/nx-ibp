@@ -873,6 +873,7 @@ curl -X POST http://localhost:4000/staff \
 | `POST /kyb/onboarding/:id/review` | `clients:update` | اعتماد (ينشئ/يربط عميلًا) / رفض (بسبب) |
 | `GET /kyb/external/:token` · `POST /kyb/external/submit` | عام | هوية الوسيط (White-label) · إرسال العميل (توكن + موافقة + rate-limit/CAPTCHA) |
 | `POST /kyb/webhook` | عام | مستقبِل ويبهوك Lean موقّع (HMAC-SHA512، رأس `lean-signature`) |
+| `GET /platform/lean` · `PUT /platform/lean` · `POST /platform/lean/test` | سوبر أدمن | إعداد تكامل Lean: بيئة Sandbox/Production + مفاتيح مشفّرة (السرّي لا يُعاد) + اختبار اتصال |
 | `POST /finance/accounts` · `PUT /finance/accounts/:id` | `finance:create/update` | إضافة حساب ترحيل مخصّص (الكود يُولَّد آليًّا) · إعادة تسمية حساب غير مقفل |
 | `GET /clients/:id/overview` (مُحسَّن) | `clients:read` | يُرجع الآن `kyb` المرتبط (extracted) لعرض بطاقة التحقّق في صفحة العميل |
 

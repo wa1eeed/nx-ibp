@@ -2,6 +2,13 @@
 
 كل التغييرات الملموسة في منصة IBP، منظّمة حسب المراحل. الصيغة مستلهمة من [Keep a Changelog](https://keepachangelog.com).
 
+## [السوبر أدمن: إعداد تكامل Lean (KYB) بالبيئات + مكوّن عرض KYB موحّد شامل] ✅
+- **صفحة إعداد Lean في لوحة السوبر أدمن** ([`/admin/lean`](apps/web/src/app/[locale]/admin/lean/page.tsx)): **مبدّل بيئة Sandbox/Production** + مفاتيح البيئتين (`client_id` + `client_secret`) + سرّ الويبهوك + **زر اختبار اتصال** + شارة جاهزية. على نمط صفحة بوّابة الدفع.
+- **نموذج `PlatformLeanSettings`** (singleton، هجرة `platform_lean_settings`): يخزّن مفاتيح Sandbox وProduction معًا (**السرّي مشفّر at-rest AES-256-GCM**) و`environment` الفعّال — فالتبديل **بلا إعادة نشر**. السرّي لا يُعاد للواجهة أبدًا.
+- **[`LeanService`](apps/api/src/modules/kyb/lean.service.ts) يقرأ من القاعدة أولاً** ([`PlatformLeanSettingsService`](apps/api/src/modules/kyb/platform-lean-settings.service.ts)) ثم يتراجع لمتغيّرات البيئة (`LEAN_*`). مسارات محكومة بـ`PlatformGuard`: `GET/PUT /platform/lean` · `POST /platform/lean/test`.
+- **مكوّن عرض KYB موحّد** ([`KybExtractedView`](apps/web/src/components/kyb/KybExtractedView.tsx)): تستهلكه **صفحة الاستقبال وصفحة العميل معًا** فتتطابقان بالبناء وتعرضان **كل** حقول Lean (هوية الشركة كاملة · بيانات التواصل · الملّاك بالتفصيل · الإدارة بالتفصيل · الحوكمة · العنوان الوطني · سلطة التوقيع).
+- التحقّق: بناء الـAPI + فحص أنواع الويب + **بناء إنتاج الويب** ناجحة.
+
 ## [تحسينات المالية (شجرة الحسابات) + نسيج KYB (صفحة العميل · الاستقبال · دمج التحقّق)] ✅
 - **شجرة الحسابات — عرض هرميّ نظيف**: أكواد الحسابات الـ17 خانة تُعرض الآن مختصرة هرميًّا (`01·01·03`) بدل الأصفار الحشوية، في تبويب الشجرة + قائمة «اختر حساب» + دفتر الأستاذ (الكود الكامل في `title`) — لا تغيير محاسبي. [finance/page](apps/web/src/app/[locale]/tenant/finance/page.tsx).
 - **إدارة شجرة الحسابات**: صار بإمكان المالية **إضافة حساب ترحيل مخصّص** تحت عنوان قائم (الكود يُولَّد آليًّا، النوع/الفصل الائتماني يُورَثان) + **إعادة تسمية** حساب غير مقفل — `POST /finance/accounts` · `PUT /finance/accounts/:id` بحواجز وتدقيق (RBAC `finance:create/update`).
