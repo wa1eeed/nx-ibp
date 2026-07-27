@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { UserCheck, Plus, X, Link2, ShieldCheck, AlertTriangle, ShieldX, Building2, Users, Briefcase, MapPin, Check, Ban, Copy, Lock } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { api, getToken, ApiError } from "@/lib/api";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -26,6 +26,7 @@ const TONE: Record<string, BadgeTone> = { pending: "warning", data_retrieved: "i
 
 export default function OnboardingPage() {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const { can } = usePermissions();
   const canCreate = can("clients", "create");
@@ -75,7 +76,8 @@ export default function OnboardingPage() {
     setError("");
     try {
       const r = await api<{ token: string; path: string }>("/kyb/invite", { method: "POST", body: JSON.stringify({}) });
-      setInvite(`${window.location.origin}${r.path}`);
+      // ببادئة اللغة — توكن JWT يحوي نقاطًا فيتخطّاه ميدل‑وير next-intl (لا يُضيف اللغة) فيقع 404
+      setInvite(`${window.location.origin}/${locale}/kyb/${r.token}`);
     } catch (e) { setError(e instanceof ApiError ? e.message : "خطأ"); }
   }
 
@@ -143,7 +145,7 @@ export default function OnboardingPage() {
             <ul className="divide-y divide-line">
               {rows.map((r) => (
                 <li key={r.id}>
-                  <button onClick={() => openDetail(r.id)} className={`flex w-full items-center justify-between gap-2 px-5 py-3 text-start hover:bg-surface-2/60 ${sel?.id === r.id ? "bg-surface-2/60" : ""}`}>
+                  <button onClick={() => openDetail(r.kyb.id)} className={`flex w-full items-center justify-between gap-2 px-5 py-3 text-start hover:bg-surface-2/60 ${sel?.id === r.kyb.id ? "bg-surface-2/60" : ""}`}>
                     <div className="min-w-0">
                       <div className="truncate text-[13px] font-medium text-ink">{r.clientName ?? t("onboarding.unnamed")}</div>
                       <div className="text-[11px] text-subtle tnum" dir="ltr">{r.kyb.unn} · {new Date(r.submittedAt).toLocaleDateString("en-GB")}</div>
