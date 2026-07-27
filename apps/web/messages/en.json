@@ -2887,6 +2887,9 @@
   },
   "kybLanding": {
     "subtitle": "Business verification",
+    "trustEncrypted": "Encrypted",
+    "trustOfficial": "Official source",
+    "trustPrivate": "Fully private",
     "title": "Verify your company details",
     "intro": "Enter your company's unified national number to retrieve its official records and complete onboarding.",
     "unn": "Company unified national number",
