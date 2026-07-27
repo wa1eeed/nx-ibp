@@ -28,6 +28,14 @@
 | `STORAGE_ACCESS_KEY` | مفتاح الوصول | — | المستندات | 5 |
 | `STORAGE_SECRET_KEY` | المفتاح السرّي | — | المستندات | 5 |
 | `PRESIGNED_URL_EXPIRY_SECONDS` | صلاحية الرابط الموقّت (ثوانٍ) | `300` (5 دقائق) | المستندات | 5 |
+| `LEAN_CLIENT_ID` | معرّف تطبيق Lean (KYB) — منصّي | — | وحدة KYB / LeanService | 9 |
+| `LEAN_CLIENT_SECRET` | سرّ تطبيق Lean — **سرّي، لا يظهر في الواجهة/السجلّات** | — | LeanService | 9 |
+| `LEAN_ENV` | بيئة Lean | `sandbox` \| `production` | LeanService | 9 |
+| `LEAN_WEBHOOK_SECRET` | سرّ توقيع ويبهوك Lean (HMAC-SHA512) | — | KYB webhook | 9 |
+| `KYB_INVITE_SECRET` | سرّ توقيع توكن الدعوة الخارجي (وإلا `JWT_SECRET`) | — | KybInviteService | 9 |
+| `KYB_CAPTCHA_SECRET` | سرّ التحقّق البشري للرابط الخارجي (يُفعّل CAPTCHA عند ضبطه) | — | KYB external | 9 |
+| `KYB_CAPTCHA_VERIFY_URL` | نقطة تحقّق CAPTCHA | Cloudflare Turnstile siteverify | KYB external | 9 |
+| `ZATCA_ENC_KEY` | مفتاح تشفير at-rest (AES-256-GCM، 32 بايت Base64) — يُستخدم أيضًا لتشفير رد KYB الخام | — | CryptoVaultService | 9 |
 
 ## قواعد
 
