@@ -6,7 +6,7 @@ import { RateLimitService } from "../../common/security/rate-limit.service";
 import { Authorize } from "../rbac/authorize.decorator";
 import { CurrentUser } from "../auth/current-user.decorator";
 import { Public } from "../auth/public.decorator";
-import { ExternalKybDto, InviteKybDto, ReviewKybDto, StartKybDto } from "./dto/kyb.dto";
+import { ExternalKybDto, InviteKybDto, KybLookupDto, ReviewKybDto, StartKybDto } from "./dto/kyb.dto";
 
 /**
  * تحقّق العميل الشركة (KYB) عبر Lean — المحرّك الموحّد بثلاث نقاط دخول.
@@ -38,6 +38,14 @@ export class KybController {
       unn: dto.unn, authorizedPersonId: dto.authorizedPersonId ?? null, source: "broker_initiated",
       consentText: dto.consentText, consentIp: ip, clientId: dto.clientId ?? null,
     });
+  }
+
+  // بحث للتعبئة (وزارة التجارة عبر Lean) — يملأ نموذج «عميل جديد» دون تخزين
+  @Authorize({ module: "clients", action: "create" })
+  @HttpCode(200)
+  @Post("lookup")
+  lookup(@CurrentUser("tenantId") tenantId: string, @CurrentUser("userId") userId: string, @Body() dto: KybLookupDto) {
+    return this.kyb.lookup(tenantId, userId, dto.unn);
   }
 
   // نقطة الدخول ٣: طابور Onboarding

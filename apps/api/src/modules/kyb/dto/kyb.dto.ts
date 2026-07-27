@@ -8,6 +8,11 @@ export class StartKybDto {
   @IsOptional() @IsString() clientId?: string; // ربط بعميل قائم (زر «بدء التحقّق» من صفحته)
 }
 
+/** بحث KYB للتعبئة (وزارة التجارة عبر Lean) — لملء نموذج عميل جديد دون تخزين. */
+export class KybLookupDto {
+  @IsString() @MinLength(10) @MaxLength(15) unn!: string;
+}
+
 /** اعتماد/رفض طلب في طابور Onboarding. */
 export class ReviewKybDto {
   @IsIn(["approve", "reject"]) action!: "approve" | "reject";

@@ -64,6 +64,24 @@ export class KybService {
 
   // ————————————————————— المحرّك —————————————————————
 
+  /**
+   * **بحث KYB للتعبئة** (وزارة التجارة عبر Lean) — يجلب بيانات المنشأة لملء نموذج «عميل جديد» **دون تخزين**
+   * (لا سجلّ تحقّق ولا طابور). بيانات سجلّ رسمي عامّة كنظير بحث السجل التجاري المفتوح. مُدقَّق.
+   */
+  async lookup(tenantId: string, userId: string, unnRaw: string) {
+    const unn = digits(unnRaw);
+    if (!/^\d{10}$/.test(unn)) throw new BadRequestException("الرقم الموحّد يجب أن يكون 10 أرقام");
+    const [full, contract, address] = await Promise.all([
+      this.lean.corporate(unn, "FULL"),
+      this.lean.corporate(unn, "CONTRACT"),
+      this.lean.corporate(unn, "ADDRESS"),
+    ]);
+    const found = g(full, "status") === "OK";
+    const extracted = this.extract(full, contract, address, null, null);
+    await this.audit.log({ tenantId, userId, action: "verify", entity: "kyb_lookup", entityId: unn, meta: { found } }).catch(() => undefined);
+    return { found, extracted };
+  }
+
   async runKyb(tenantId: string, userId: string | null, input: RunKybInput) {
     if (!input.consentText || !input.consentText.trim()) throw new BadRequestException("الموافقة الصريحة مطلوبة قبل التحقّق");
     const unn = digits(input.unn);

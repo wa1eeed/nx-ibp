@@ -118,6 +118,32 @@ export default function ClientsPage() {
     } finally { setLookupBusy(false); }
   }
 
+  // تحقّق عبر وزارة التجارة (Lean) — يملأ الحقول ببيانات المنشأة الرسمية الأغنى (يشمل العنوان الوطني)
+  async function fillFromLean() {
+    if (!lookupCr.trim()) return;
+    setLookupBusy(true); setLookupMsg(null);
+    try {
+      const res = await api<{ found: boolean; extracted?: { company?: Record<string, { ar?: string | null; en?: string | null } | string | null | { ar: string | null }[]>; address?: Record<string, string> | null } }>("/kyb/lookup", { method: "POST", body: JSON.stringify({ unn: lookupCr.trim() }) });
+      const ex = res.extracted as { company?: Record<string, unknown>; address?: Record<string, string> | null } | undefined;
+      const c = ex?.company as { name?: { ar?: string; en?: string }; crNumber?: string; city?: { ar?: string }; activities?: { ar?: string }[]; legalForm?: { ar?: string } } | undefined;
+      if (res.found && c) {
+        setType("CORPORATE");
+        const nm = c.name?.ar || c.name?.en; if (nm) setName(nm);
+        if (c.crNumber) setCrNumber(c.crNumber);
+        if (c.city?.ar) setCity(c.city.ar);
+        if (c.activities?.[0]?.ar) setBusinessActivity(c.activities[0].ar);
+        const lf = mapLegalForm(`${c.legalForm?.ar ?? ""}`); if (lf) setLegalForm(lf);
+        const a = ex?.address;
+        if (a) setNationalAddress([a.building_number, a.street, a.district, a.city, a.region_name, a.post_code, a.additional_number].filter(Boolean).join(" "));
+        setLookupMsg({ ok: true, text: t("clients.crLookup.filled", { name: nm ?? "" }) });
+      } else {
+        setLookupMsg({ ok: false, text: t("clients.crLookup.notFound") });
+      }
+    } catch (err) {
+      setLookupMsg({ ok: false, text: err instanceof ApiError ? err.message : t("clients.crLookup.error") });
+    } finally { setLookupBusy(false); }
+  }
+
   const load = useCallback(async () => {
     const cs = await api<ClientRow[]>("/clients");
     setRows(cs);
@@ -247,8 +273,11 @@ export default function ClientsPage() {
                     onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void fillFromCr(); } }}
                     className="h-9 w-full min-w-[180px] rounded-lg border border-line bg-card px-3 text-[13px] tnum" />
                 </label>
-                <button type="button" onClick={() => void fillFromCr()} disabled={lookupBusy || !lookupCr.trim()} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary-strong px-4 text-[13px] font-semibold text-primary-fg hover:bg-primary disabled:opacity-60">
-                  <Search size={15} /> {lookupBusy ? "…" : t("clients.crLookup.button")}
+                <button type="button" onClick={() => void fillFromCr()} disabled={lookupBusy || !lookupCr.trim()} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-primary/40 bg-card px-3.5 text-[12.5px] font-semibold text-primary-strong hover:bg-primary-soft/60 disabled:opacity-60">
+                  <Search size={14} /> {lookupBusy ? "…" : t("clients.crLookup.buttonOpen")}
+                </button>
+                <button type="button" onClick={() => void fillFromLean()} disabled={lookupBusy || !lookupCr.trim()} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary-strong px-3.5 text-[12.5px] font-semibold text-primary-fg hover:bg-primary disabled:opacity-60">
+                  <BadgeCheck size={14} /> {lookupBusy ? "…" : t("clients.crLookup.buttonMoc")}
                 </button>
               </div>
               {lookupMsg ? <p className={`mt-2 text-[12px] font-medium ${lookupMsg.ok ? "text-success" : "text-warning"}`}>{lookupMsg.ok ? "✓ " : "⚠ "}{lookupMsg.text}</p> : <p className="mt-1.5 text-[11px] text-subtle">{t("clients.crLookup.hint")}</p>}
