@@ -103,13 +103,13 @@ export class KybService {
       // تدقيق الوصول لبيانات KYB (شرط تنظيمي)
       await this.audit.log({ tenantId, userId: userId ?? "external", action: "verify", entity: "kyb", entityId: kyb.id, meta: { unn, leanStatus: g(full, "status") } });
 
-      // 3) دخول طابور المراجعة عند نجاح الجلب
-      if (okFull) {
-        await this.prisma.onboardingRequest.create({
-          data: { tenantId, kybVerificationId: kyb.id, clientName: extracted.company.name.ar ?? extracted.company.name.en ?? null, status: "under_review" },
-        });
-        await this.prisma.kybVerification.update({ where: { id: kyb.id }, data: { status: "under_review" } });
-      }
+      // 3) دخول طابور المراجعة — **كل محاولة تظهر** (ناجحة ⇒ قيد المراجعة · فاشلة ⇒ مرفوضة بالسبب)
+      //    حتى لا تختفي محاولة العميل من عين الموظف.
+      const clientName = extracted.company.name.ar ?? extracted.company.name.en ?? `منشأة ${unn}`;
+      await this.prisma.onboardingRequest.create({
+        data: { tenantId, kybVerificationId: kyb.id, clientName, status: okFull ? "under_review" : "rejected" },
+      });
+      if (okFull) await this.prisma.kybVerification.update({ where: { id: kyb.id }, data: { status: "under_review" } });
       return this.detail(tenantId, kyb.id, userId, false);
     } catch (e) {
       await this.prisma.kybVerification.update({ where: { id: kyb.id }, data: { status: "rejected", reviewNote: "تعذّر جلب البيانات من Lean" } }).catch(() => undefined);
