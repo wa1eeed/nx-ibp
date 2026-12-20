@@ -1,0 +1,528 @@
+{
+  "blocks": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0c6c5d410731c45ca99a5a77b07a515a6a19e4e97841f8cca05d4f11983db6ce"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "3cbf881ba7ead12663cee1d3ec9e5132915f47632e040608b1eb1bcce2b4ec18"
+    }
+  ],
+  "experimental": [],
+  "files": [
+    {
+      "path": ".agents/agents/backend-engineer.md",
+      "sha256": "fabd7c6c3925b1fecf1fb69f1c9ada3807bc4ea205e2d0106363365b6da87c00"
+    },
+    {
+      "path": ".agents/agents/code-reviewer.md",
+      "sha256": "86ac89b21ff4daf5a924018ae6ed5ae3893349a8d7c56d73d0a81b828f67f7f5"
+    },
+    {
+      "path": ".agents/agents/creative-director.md",
+      "sha256": "8d040b570df83390b1239eb98b77fc1ab51bf33a5fcfba8acb1330d5a04238e1"
+    },
+    {
+      "path": ".agents/agents/cybersecurity-engineer.md",
+      "sha256": "dec3456f43340225c5cc7421d84861b0ab6c81e83b951f8fa2fc26a7fe870432"
+    },
+    {
+      "path": ".agents/agents/database-engineer.md",
+      "sha256": "2a957c768f4d1c76a3e036d0f4fad6e7b3f2cc460986c68b98e55d6f8b9657ff"
+    },
+    {
+      "path": ".agents/agents/design-reviewer.md",
+      "sha256": "dff056cce678dad4639d388411f5127291fcb600867ff9d0aa1cbc3c02b7cec4"
+    },
+    {
+      "path": ".agents/agents/design-system-engineer.md",
+      "sha256": "b7215c1d9a58ea8f42110fab011805c64a16c65cc18dc5f330425bae17deea38"
+    },
+    {
+      "path": ".agents/agents/devops-engineer.md",
+      "sha256": "322ec6987ec5172cc7cea7158da5e51467bed42cf906085baa8b5d2dea7d6ca0"
+    },
+    {
+      "path": ".agents/agents/documentation-engineer.md",
+      "sha256": "a86af66bce7be05749a55d7d52af8b66f07dce0f85dc90787791860df4c78853"
+    },
+    {
+      "path": ".agents/agents/enterprise-ux.md",
+      "sha256": "fd241faba1a19af109b5c61c884c87ca5db0c81fda33c08e22afe2873ca03c4d"
+    },
+    {
+      "path": ".agents/agents/frontend-engineer.md",
+      "sha256": "b9343ec0fa1436e7833e2ba36d837bbbad12f420e1b9736e8262f8faae425b7b"
+    },
+    {
+      "path": ".agents/agents/government-integration-specialist.md",
+      "sha256": "f24bcca6a60878d4712a9120cdff1ab93e2c4c528dccf9e5cdb443c717e703e9"
+    },
+    {
+      "path": ".agents/agents/landing-designer.md",
+      "sha256": "e2a342b1a628aafed5f4ba823195605161ffab2c95a24a8e50017e90572e2ebc"
+    },
+    {
+      "path": ".agents/agents/mcp-architect.md",
+      "sha256": "9c29e70c6f2312443aee3d4f2069901cb4f57d2be9cfd4f1fc2c565b48dcce36"
+    },
+    {
+      "path": ".agents/agents/mobile-ux.md",
+      "sha256": "0168c0721fef30e7b03241f099926372571046edacb34e3ff03b3aba5d59cf5f"
+    },
+    {
+      "path": ".agents/agents/motion-designer.md",
+      "sha256": "e1ae9185d63d8c36e4a2d1359e65bc6b266cba1e52553911d2de15d81610f406"
+    },
+    {
+      "path": ".agents/agents/product-manager.md",
+      "sha256": "7cda79d71d5e603ebda1c2b9c7980a9e37b3936b4325e04bb1fde7deaca449fe"
+    },
+    {
+      "path": ".agents/agents/qa-engineer.md",
+      "sha256": "ce7257ee64cc601db4abc3bef5107347b69698edad2c72ba20c5e5d4d2991d78"
+    },
+    {
+      "path": ".agents/agents/software-architect.md",
+      "sha256": "00069822c39b4793f686a46f1b7c5a9b6b26c1e55946e287269482ec6087331e"
+    },
+    {
+      "path": ".agents/agents/technical-lead.md",
+      "sha256": "1ff6c0bf40481ce7234bcdc624b8998858f73182d34a71a876ac502622aa451b"
+    },
+    {
+      "path": ".agents/agents/ui-ux-designer.md",
+      "sha256": "e24f21d6c88dada3277ff1296a34440c00e00225b52f063b3d5a89cfda59a45b"
+    },
+    {
+      "path": ".agents/skills/nx-api-mcp-integration/SKILL.md",
+      "sha256": "53d11536e18c296bc0fefe44c0cfe0223ed5f82f82cc63a207abd98b18e6d30f"
+    },
+    {
+      "path": ".agents/skills/nx-documentation/SKILL.md",
+      "sha256": "cdf8831c1a97b20ade32a52af1c3976ead534f7981bf0b42a6cf3585d8946cc3"
+    },
+    {
+      "path": ".agents/skills/nx-frontend-design/LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": ".agents/skills/nx-frontend-design/SKILL.md",
+      "sha256": "0e0522faeea388cae1749d9cc88e886f7fde00bec81f558d1a14048cd5c3fcb2"
+    },
+    {
+      "path": ".agents/skills/nx-frontend-design/UPSTREAM.md",
+      "sha256": "ea57cbaa6df69a5e5d1e923706a3a344e5c2be2ecd2cf18a175c1e1d820d6c0b"
+    },
+    {
+      "path": ".agents/skills/nx-handoff/SKILL.md",
+      "sha256": "7884accc7d2398f3ad4705e14ddb11149d79fe6242b0db6efcd8f253c0aa737b"
+    },
+    {
+      "path": ".agents/skills/nx-ibp-document-review/SKILL.md",
+      "sha256": "c5ad534d6b4a08497c5ee0a0d30f885f9f264f5518d70ba976624eafe760d117"
+    },
+    {
+      "path": ".agents/skills/nx-insurance-workflows/SKILL.md",
+      "sha256": "7e32d6a2215205221297bf7964cb592e5107cf5c61fc1d62e1cf46cb4ae30cc0"
+    },
+    {
+      "path": ".agents/skills/nx-release-readiness/SKILL.md",
+      "sha256": "b305f9cd522617ea01f8ad26828d4e59347e1831758bea3495b0adf6b9da344d"
+    },
+    {
+      "path": ".agents/skills/nx-saas-architecture/SKILL.md",
+      "sha256": "f32c5b46e68e43b878cac3e70b539933437c610d657cb17934bbfc24abc9d6c4"
+    },
+    {
+      "path": ".agents/skills/nx-security-review/SKILL.md",
+      "sha256": "723f8eabf379f6abf66a8da95430f83864c9225f324ade7c370f3207eeb416e5"
+    },
+    {
+      "path": ".agents/skills/nx-task-planning/SKILL.md",
+      "sha256": "38ebd54b42ed5bf617524ca474016b79b7200e917b238815aa8175cc4d209401"
+    },
+    {
+      "path": ".agents/skills/nx-test-and-review/SKILL.md",
+      "sha256": "2b91226f05b80615061c6335203e93dc0a584a7f7142ce6f31fceabb28de0993"
+    },
+    {
+      "path": ".agents/skills/nx-ui-quality/SKILL.md",
+      "sha256": "445acf65ce3313878487d8a46311db8e9027a04fa37652f5f80f3c3e06504c02"
+    },
+    {
+      "path": ".claude/agents/backend-engineer.md",
+      "sha256": "fabd7c6c3925b1fecf1fb69f1c9ada3807bc4ea205e2d0106363365b6da87c00"
+    },
+    {
+      "path": ".claude/agents/code-reviewer.md",
+      "sha256": "86ac89b21ff4daf5a924018ae6ed5ae3893349a8d7c56d73d0a81b828f67f7f5"
+    },
+    {
+      "path": ".claude/agents/creative-director.md",
+      "sha256": "8d040b570df83390b1239eb98b77fc1ab51bf33a5fcfba8acb1330d5a04238e1"
+    },
+    {
+      "path": ".claude/agents/cybersecurity-engineer.md",
+      "sha256": "dec3456f43340225c5cc7421d84861b0ab6c81e83b951f8fa2fc26a7fe870432"
+    },
+    {
+      "path": ".claude/agents/database-engineer.md",
+      "sha256": "2a957c768f4d1c76a3e036d0f4fad6e7b3f2cc460986c68b98e55d6f8b9657ff"
+    },
+    {
+      "path": ".claude/agents/design-reviewer.md",
+      "sha256": "dff056cce678dad4639d388411f5127291fcb600867ff9d0aa1cbc3c02b7cec4"
+    },
+    {
+      "path": ".claude/agents/design-system-engineer.md",
+      "sha256": "b7215c1d9a58ea8f42110fab011805c64a16c65cc18dc5f330425bae17deea38"
+    },
+    {
+      "path": ".claude/agents/devops-engineer.md",
+      "sha256": "322ec6987ec5172cc7cea7158da5e51467bed42cf906085baa8b5d2dea7d6ca0"
+    },
+    {
+      "path": ".claude/agents/documentation-engineer.md",
+      "sha256": "a86af66bce7be05749a55d7d52af8b66f07dce0f85dc90787791860df4c78853"
+    },
+    {
+      "path": ".claude/agents/enterprise-ux.md",
+      "sha256": "fd241faba1a19af109b5c61c884c87ca5db0c81fda33c08e22afe2873ca03c4d"
+    },
+    {
+      "path": ".claude/agents/frontend-engineer.md",
+      "sha256": "b9343ec0fa1436e7833e2ba36d837bbbad12f420e1b9736e8262f8faae425b7b"
+    },
+    {
+      "path": ".claude/agents/government-integration-specialist.md",
+      "sha256": "f24bcca6a60878d4712a9120cdff1ab93e2c4c528dccf9e5cdb443c717e703e9"
+    },
+    {
+      "path": ".claude/agents/landing-designer.md",
+      "sha256": "e2a342b1a628aafed5f4ba823195605161ffab2c95a24a8e50017e90572e2ebc"
+    },
+    {
+      "path": ".claude/agents/mcp-architect.md",
+      "sha256": "9c29e70c6f2312443aee3d4f2069901cb4f57d2be9cfd4f1fc2c565b48dcce36"
+    },
+    {
+      "path": ".claude/agents/mobile-ux.md",
+      "sha256": "0168c0721fef30e7b03241f099926372571046edacb34e3ff03b3aba5d59cf5f"
+    },
+    {
+      "path": ".claude/agents/motion-designer.md",
+      "sha256": "e1ae9185d63d8c36e4a2d1359e65bc6b266cba1e52553911d2de15d81610f406"
+    },
+    {
+      "path": ".claude/agents/product-manager.md",
+      "sha256": "7cda79d71d5e603ebda1c2b9c7980a9e37b3936b4325e04bb1fde7deaca449fe"
+    },
+    {
+      "path": ".claude/agents/qa-engineer.md",
+      "sha256": "ce7257ee64cc601db4abc3bef5107347b69698edad2c72ba20c5e5d4d2991d78"
+    },
+    {
+      "path": ".claude/agents/software-architect.md",
+      "sha256": "00069822c39b4793f686a46f1b7c5a9b6b26c1e55946e287269482ec6087331e"
+    },
+    {
+      "path": ".claude/agents/technical-lead.md",
+      "sha256": "1ff6c0bf40481ce7234bcdc624b8998858f73182d34a71a876ac502622aa451b"
+    },
+    {
+      "path": ".claude/agents/ui-ux-designer.md",
+      "sha256": "e24f21d6c88dada3277ff1296a34440c00e00225b52f063b3d5a89cfda59a45b"
+    },
+    {
+      "path": ".claude/skills/nx-api-mcp-integration/SKILL.md",
+      "sha256": "53d11536e18c296bc0fefe44c0cfe0223ed5f82f82cc63a207abd98b18e6d30f"
+    },
+    {
+      "path": ".claude/skills/nx-documentation/SKILL.md",
+      "sha256": "cdf8831c1a97b20ade32a52af1c3976ead534f7981bf0b42a6cf3585d8946cc3"
+    },
+    {
+      "path": ".claude/skills/nx-frontend-design/LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": ".claude/skills/nx-frontend-design/SKILL.md",
+      "sha256": "0e0522faeea388cae1749d9cc88e886f7fde00bec81f558d1a14048cd5c3fcb2"
+    },
+    {
+      "path": ".claude/skills/nx-frontend-design/UPSTREAM.md",
+      "sha256": "ea57cbaa6df69a5e5d1e923706a3a344e5c2be2ecd2cf18a175c1e1d820d6c0b"
+    },
+    {
+      "path": ".claude/skills/nx-handoff/SKILL.md",
+      "sha256": "7884accc7d2398f3ad4705e14ddb11149d79fe6242b0db6efcd8f253c0aa737b"
+    },
+    {
+      "path": ".claude/skills/nx-ibp-document-review/SKILL.md",
+      "sha256": "c5ad534d6b4a08497c5ee0a0d30f885f9f264f5518d70ba976624eafe760d117"
+    },
+    {
+      "path": ".claude/skills/nx-insurance-workflows/SKILL.md",
+      "sha256": "7e32d6a2215205221297bf7964cb592e5107cf5c61fc1d62e1cf46cb4ae30cc0"
+    },
+    {
+      "path": ".claude/skills/nx-release-readiness/SKILL.md",
+      "sha256": "b305f9cd522617ea01f8ad26828d4e59347e1831758bea3495b0adf6b9da344d"
+    },
+    {
+      "path": ".claude/skills/nx-saas-architecture/SKILL.md",
+      "sha256": "f32c5b46e68e43b878cac3e70b539933437c610d657cb17934bbfc24abc9d6c4"
+    },
+    {
+      "path": ".claude/skills/nx-security-review/SKILL.md",
+      "sha256": "723f8eabf379f6abf66a8da95430f83864c9225f324ade7c370f3207eeb416e5"
+    },
+    {
+      "path": ".claude/skills/nx-task-planning/SKILL.md",
+      "sha256": "38ebd54b42ed5bf617524ca474016b79b7200e917b238815aa8175cc4d209401"
+    },
+    {
+      "path": ".claude/skills/nx-test-and-review/SKILL.md",
+      "sha256": "2b91226f05b80615061c6335203e93dc0a584a7f7142ce6f31fceabb28de0993"
+    },
+    {
+      "path": ".claude/skills/nx-ui-quality/SKILL.md",
+      "sha256": "445acf65ce3313878487d8a46311db8e9027a04fa37652f5f80f3c3e06504c02"
+    },
+    {
+      "path": ".nx/AGENT_GUIDE.md",
+      "sha256": "f88650c15ef64075a1ed1d69c6bfd894c4d049585eb014a4d44b9725f8028bbe"
+    },
+    {
+      "path": ".nx/PROFILE_REFERENCE.md",
+      "sha256": "bac7ad81abb4b05cc5de55deae21fe25125975c2d32b5a90b70c8cfe0cce7018"
+    },
+    {
+      "path": ".nx/docs_check.py",
+      "sha256": "7d55300b56c9f006d6ec8cbd90aab5a5d6a0766255ca8d158a72a1f66d8ab2c9"
+    },
+    {
+      "path": ".nx/documentation-kit/CHANGELOG.md",
+      "sha256": "cefcf1e58e41360aa1de92435bd165c19a1af77ed27657aff8c6288ce905db1a"
+    },
+    {
+      "path": ".nx/documentation-kit/README.md",
+      "sha256": "1b60c4767d2bbd928e6339cbb79f5800d212196e59814baabfb8fcd064fa4469"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/api/README.md",
+      "sha256": "051daf82f0ff7701a126200635e3d9a2c84fc9b18ad657fde935eb0342703a30"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/api/agent-access.md",
+      "sha256": "80790ac07506f8c0c13f2ae9310e73df66cacbfc18997872e1d48974ff352fdf"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/api/lookup.postman_collection.json",
+      "sha256": "90449321d69fdc29e60dc419ea2b8dee42f0766b2352a41174af07feb419377b"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/api/openapi.json",
+      "sha256": "8f6ab8f08c13a3cc632214ea2347f8d57703222a2adc7208776c4c3c2b7bf519"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/api/sandbox.postman_environment.json",
+      "sha256": "9919ad9f968ffb0a85fe27755e36b12ca628285e3a4bd6f2fb6b5747f6a0db54"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/architecture/overview.md",
+      "sha256": "8e7951c59e95db21f06384591d847d088bd22e28e194f42d30e3854a2f4b1b5c"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/data/database.md",
+      "sha256": "aae67e2e8cf41dc19451f34bad34248ece4e39e331ec0cd122d1d187b42342b9"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/development/source.md",
+      "sha256": "a2345806eb5a5b34d4284e9226bf406de25006ca37d9bf92f02353c1b2da5b2d"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/integrations/provider.md",
+      "sha256": "3afd45ece4e661e358ee8c2680b8808cb7a1ab21b764d1c776428f1314d60658"
+    },
+    {
+      "path": ".nx/documentation-kit/docs/operations/runbook.md",
+      "sha256": "22749a94a067a8eac389cde9bfa40f0b343ba7dce89cc04172621175670bf817"
+    },
+    {
+      "path": ".nx/licenses/voltagent/LICENSE.txt",
+      "sha256": "8ed27772f4430d6e3815599b849c1b6e59088671133ef67e9b1be4acef2b75da"
+    },
+    {
+      "path": ".nx/licenses/voltagent/UPSTREAM.md",
+      "sha256": "2546a3746d74bcdb85a2864290a33576bcd565c71515bc3debb5583ce1d38103"
+    },
+    {
+      "path": ".nx/roles/backend-engineer.md",
+      "sha256": "fabd7c6c3925b1fecf1fb69f1c9ada3807bc4ea205e2d0106363365b6da87c00"
+    },
+    {
+      "path": ".nx/roles/code-reviewer.md",
+      "sha256": "86ac89b21ff4daf5a924018ae6ed5ae3893349a8d7c56d73d0a81b828f67f7f5"
+    },
+    {
+      "path": ".nx/roles/creative-director.md",
+      "sha256": "8d040b570df83390b1239eb98b77fc1ab51bf33a5fcfba8acb1330d5a04238e1"
+    },
+    {
+      "path": ".nx/roles/cybersecurity-engineer.md",
+      "sha256": "dec3456f43340225c5cc7421d84861b0ab6c81e83b951f8fa2fc26a7fe870432"
+    },
+    {
+      "path": ".nx/roles/database-engineer.md",
+      "sha256": "2a957c768f4d1c76a3e036d0f4fad6e7b3f2cc460986c68b98e55d6f8b9657ff"
+    },
+    {
+      "path": ".nx/roles/design-reviewer.md",
+      "sha256": "dff056cce678dad4639d388411f5127291fcb600867ff9d0aa1cbc3c02b7cec4"
+    },
+    {
+      "path": ".nx/roles/design-system-engineer.md",
+      "sha256": "b7215c1d9a58ea8f42110fab011805c64a16c65cc18dc5f330425bae17deea38"
+    },
+    {
+      "path": ".nx/roles/devops-engineer.md",
+      "sha256": "322ec6987ec5172cc7cea7158da5e51467bed42cf906085baa8b5d2dea7d6ca0"
+    },
+    {
+      "path": ".nx/roles/documentation-engineer.md",
+      "sha256": "a86af66bce7be05749a55d7d52af8b66f07dce0f85dc90787791860df4c78853"
+    },
+    {
+      "path": ".nx/roles/enterprise-ux.md",
+      "sha256": "fd241faba1a19af109b5c61c884c87ca5db0c81fda33c08e22afe2873ca03c4d"
+    },
+    {
+      "path": ".nx/roles/frontend-engineer.md",
+      "sha256": "b9343ec0fa1436e7833e2ba36d837bbbad12f420e1b9736e8262f8faae425b7b"
+    },
+    {
+      "path": ".nx/roles/government-integration-specialist.md",
+      "sha256": "f24bcca6a60878d4712a9120cdff1ab93e2c4c528dccf9e5cdb443c717e703e9"
+    },
+    {
+      "path": ".nx/roles/landing-designer.md",
+      "sha256": "e2a342b1a628aafed5f4ba823195605161ffab2c95a24a8e50017e90572e2ebc"
+    },
+    {
+      "path": ".nx/roles/mcp-architect.md",
+      "sha256": "9c29e70c6f2312443aee3d4f2069901cb4f57d2be9cfd4f1fc2c565b48dcce36"
+    },
+    {
+      "path": ".nx/roles/mobile-ux.md",
+      "sha256": "0168c0721fef30e7b03241f099926372571046edacb34e3ff03b3aba5d59cf5f"
+    },
+    {
+      "path": ".nx/roles/motion-designer.md",
+      "sha256": "e1ae9185d63d8c36e4a2d1359e65bc6b266cba1e52553911d2de15d81610f406"
+    },
+    {
+      "path": ".nx/roles/product-manager.md",
+      "sha256": "7cda79d71d5e603ebda1c2b9c7980a9e37b3936b4325e04bb1fde7deaca449fe"
+    },
+    {
+      "path": ".nx/roles/qa-engineer.md",
+      "sha256": "ce7257ee64cc601db4abc3bef5107347b69698edad2c72ba20c5e5d4d2991d78"
+    },
+    {
+      "path": ".nx/roles/software-architect.md",
+      "sha256": "00069822c39b4793f686a46f1b7c5a9b6b26c1e55946e287269482ec6087331e"
+    },
+    {
+      "path": ".nx/roles/technical-lead.md",
+      "sha256": "1ff6c0bf40481ce7234bcdc624b8998858f73182d34a71a876ac502622aa451b"
+    },
+    {
+      "path": ".nx/roles/ui-ux-designer.md",
+      "sha256": "e24f21d6c88dada3277ff1296a34440c00e00225b52f063b3d5a89cfda59a45b"
+    },
+    {
+      "path": ".nx/skill-selection.json",
+      "sha256": "e9ee4181a6f217caf3d04b63d29e9dc4968177b1e36a8804eb37a611be5044d7"
+    },
+    {
+      "path": ".nx/standards/architecture.md",
+      "sha256": "8176b91234722bc3f17243dfe01aa90f785529f40ba4facbf2599ec986b2ac20"
+    },
+    {
+      "path": ".nx/standards/delivery.md",
+      "sha256": "ed7571bb58462547e1ee7a9350c3c5b411e7ef007da40b579ca70c612591de60"
+    },
+    {
+      "path": ".nx/standards/design-system.md",
+      "sha256": "7a3f0d5f4f2451540f898d34cfd75afd2eda4b4693c60c053ca5b5c45a4d320c"
+    },
+    {
+      "path": ".nx/standards/documentation.md",
+      "sha256": "f1e5823cf63a70a8ec4f436ec92c29f5fda565378a4776fa6d1025f3cae74f90"
+    },
+    {
+      "path": ".nx/standards/engineering.md",
+      "sha256": "37ce8585104f61813703eaf2f4f745f6c1eaa93c41853d99a736c9c8f04242ee"
+    },
+    {
+      "path": ".nx/standards/government-integration.md",
+      "sha256": "00c273982439dc615c9701bfbb34c729f81757fbefc0c870ac7018fb68566b49"
+    },
+    {
+      "path": ".nx/standards/mcp.md",
+      "sha256": "6789cdc0093111b4bc67eac97cf71735098a56ba25b59f1c6270945b9beb0d2c"
+    },
+    {
+      "path": ".nx/standards/quality.md",
+      "sha256": "060d5d04474614618e7b88c9aee4a11e97160b014129b792f74f4a8d7f134752"
+    },
+    {
+      "path": ".nx/standards/security.md",
+      "sha256": "4db2794e844c02c283a95a846991dc1826428ad6720b77c9f1f13a9abab51dee"
+    },
+    {
+      "path": ".nx/team.json",
+      "sha256": "4d63a238abf15a303c8a580f833fda8017fe2d008108accb4d93eae7ef28c378"
+    },
+    {
+      "path": ".nx/templates/ADR.md",
+      "sha256": "df41ada7dd336b0379feb0c175cac6277177579c1a24c94cafd08f9538b53137"
+    },
+    {
+      "path": ".nx/templates/HANDOFF.md",
+      "sha256": "415f2b2f9c52961691ae0d77b011f78d216edcea3bf27208853c6a2a0ff67d86"
+    },
+    {
+      "path": ".nx/templates/PR_CHECKLIST.md",
+      "sha256": "cf3fc1fddcf724ff39635ebf0f151b530a4559c0d71049220b3a064118791d33"
+    },
+    {
+      "path": ".nx/workflows.json",
+      "sha256": "cb35bc22129a62f1bdc14cd8a9d581d57ade5eddc142f664cee168f4cee25bc8"
+    }
+  ],
+  "profile": "ibp",
+  "project_id": "ibp",
+  "schema": 3,
+  "sectors": [
+    "insurance"
+  ],
+  "skills": [
+    "nx-api-mcp-integration",
+    "nx-documentation",
+    "nx-frontend-design",
+    "nx-handoff",
+    "nx-ibp-document-review",
+    "nx-insurance-workflows",
+    "nx-release-readiness",
+    "nx-saas-architecture",
+    "nx-security-review",
+    "nx-task-planning",
+    "nx-test-and-review",
+    "nx-ui-quality"
+  ],
+  "version": "0.3.0"
+}
