@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Offline demo lookup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "getLookup",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/lookups/{{id}}"
+      },
+      "response": [
+        {
+          "name": "Synthetic success",
+          "status": "OK",
+          "code": 200,
+          "body": "{\"id\": \"demo-001\", \"status\": \"matched\"}"
+        }
+      ]
+    }
+  ]
+}

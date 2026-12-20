@@ -1,0 +1,159 @@
+{
+  "experimental": [],
+  "profile": "ibp",
+  "project_id": "ibp",
+  "schema": 1,
+  "sectors": [
+    "insurance"
+  ],
+  "skills": [
+    {
+      "description": "Implement or review provider/API/MCP integrations with secure contracts and verification.",
+      "entrypoint": "skills/nx-api-mcp-integration/SKILL.md",
+      "id": "nx-api-mcp-integration",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Maintain English docs with code changes, onboarding, database migrations, API contracts, integration examples and release notes.",
+      "entrypoint": "skills/nx-documentation/SKILL.md",
+      "id": "nx-documentation",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.3.0"
+    },
+    {
+      "description": "Build distinctive, usable NX frontends; use for new screens, visual redesign, design tokens, dashboards and customer journeys.",
+      "entrypoint": "skills/nx-frontend-design/SKILL.md",
+      "id": "nx-frontend-design",
+      "origin": "adapted",
+      "projects": [],
+      "provenance": "skills/nx-frontend-design/UPSTREAM.md",
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Record durable work state so a different coding agent can continue safely.",
+      "entrypoint": "skills/nx-handoff/SKILL.md",
+      "id": "nx-handoff",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Review IBP insurance documents and extraction changes using synthetic fixtures and verified policy schemas.",
+      "entrypoint": "skills/nx-ibp-document-review/SKILL.md",
+      "id": "nx-ibp-document-review",
+      "origin": "nx",
+      "projects": [
+        "ibp"
+      ],
+      "provenance": null,
+      "scope": "project",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Review and implement insurance-sector workflows with verified broker roles, carrier contracts, sensitive document safeguards and explicit compliance evidence.",
+      "entrypoint": "skills/nx-insurance-workflows/SKILL.md",
+      "id": "nx-insurance-workflows",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "sector",
+      "sectors": [
+        "insurance"
+      ],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Prepare a safe release or rollback plan without unapproved deployment.",
+      "entrypoint": "skills/nx-release-readiness/SKILL.md",
+      "id": "nx-release-readiness",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Design or review multi-tenant SaaS and product architecture within NX.",
+      "entrypoint": "skills/nx-saas-architecture/SKILL.md",
+      "id": "nx-saas-architecture",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Review authorized code and configurations for security, privacy and tenant isolation.",
+      "entrypoint": "skills/nx-security-review/SKILL.md",
+      "id": "nx-security-review",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Plan implementation or investigation against existing NX repository evidence before changing code.",
+      "entrypoint": "skills/nx-task-planning/SKILL.md",
+      "id": "nx-task-planning",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Create, execute and review evidence-based tests and code quality checks.",
+      "entrypoint": "skills/nx-test-and-review/SKILL.md",
+      "id": "nx-test-and-review",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    },
+    {
+      "description": "Build or review NX frontend and user experience changes using existing design standards.",
+      "entrypoint": "skills/nx-ui-quality/SKILL.md",
+      "id": "nx-ui-quality",
+      "origin": "nx",
+      "projects": [],
+      "provenance": null,
+      "scope": "global",
+      "sectors": [],
+      "status": "active",
+      "version": "0.2.0"
+    }
+  ]
+}
