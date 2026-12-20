@@ -78,9 +78,9 @@ describe("التقارير والتحليلات (e2e)", () => {
     expect(res.body.brokerageCommission).toBeGreaterThanOrEqual(78900);
   });
 
-  it("كتالوج التقارير الـ12", async () => {
+  it("كتالوج التقارير الـ13", async () => {
     const res = await request(app.getHttpServer()).get("/reports/catalog").set(auth(gm)).expect(200);
-    expect(res.body.length).toBe(12);
+    expect(res.body.length).toBe(13);
   });
 
   it("بوّابة الباقة: مستأجر basic بلا إضافة reports ⇒ 403 من التحليلات", () =>

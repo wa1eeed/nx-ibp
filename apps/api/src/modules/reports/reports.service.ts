@@ -304,7 +304,7 @@ export class ReportsService {
     throw new BadRequestException("تقرير غير قابل للتصدير");
   }
 
-  /** كتالوج التقارير الـ12 المنصوص عليها (BLUEPRINT §3.8) — وصفية للواجهة. */
+  /** كتالوج التقارير الـ13 (BLUEPRINT §3.8 + العائد التنظيمي الدوري) — وصفية للواجهة. */
   catalog() {
     return [
       { key: "conversion", name: "تحويل العروض إلى وثائق", category: "production" },
